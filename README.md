@@ -1,4 +1,3 @@
-````markdown
 # 🕹️ Retro Arcade Village
 
 An interactive **retro-inspired 3D village** built with **Three.js**, featuring a vibrant low-poly environment, dynamic lighting, interactive buildings, animated space elements, and a dedicated 3D vehicle viewer.
