@@ -241,6 +241,25 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.7;
 
+// ── WEBGL CONTEXT-LOSS RECOVERY ───────────────────────────────
+// On phones and weak/hybrid-GPU laptops the GL context can be dropped (driver
+// reset, memory pressure, GPU switch, waking from background). Without handling
+// this the canvas freezes for good - the classic "it got stuck". Calling
+// preventDefault() on the lost event lets the browser fire a restore, after
+// which three.js re-initialises and we resume. This is the main stuck-fix.
+let _glLost = false;
+renderer.domElement.addEventListener('webglcontextlost', (e)=>{
+  e.preventDefault();               // REQUIRED, or the context never comes back
+  _glLost = true;
+}, false);
+renderer.domElement.addEventListener('webglcontextrestored', ()=>{
+  _glLost = false;
+  // Re-assert renderer state and force one shadow refresh, then the loop resumes.
+  renderer.setPixelRatio(Math.min(devicePixelRatio, _prNow));
+  renderer.setSize(innerWidth, innerHeight);
+  if(renderer.shadowMap.enabled) renderer.shadowMap.needsUpdate = true;
+}, false);
+
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(52, innerWidth/innerHeight, 0.1, 400);
 camera.position.set(0, 22, 40);
@@ -1867,7 +1886,8 @@ function renderCVLoop() {
   if(!carViewerActive){ cancelAnimationFrame(cvAnimId); return; }
   cvAnimId = requestAnimationFrame(renderCVLoop);
   if(carViewerGroup) carViewerGroup.rotation.y += 0.003;
-  carViewerRenderer.render(carViewerScene, carViewerCamera);
+  try { carViewerRenderer.render(carViewerScene, carViewerCamera); }
+  catch(err){ /* transient GL hiccup - skip this frame, keep the loop alive */ }
 }
 
 function closeCarViewer() {
@@ -4169,15 +4189,23 @@ function enableCulling(){
 // that even a weak laptop the heuristics missed still ends up playable. When the
 // frame rate stays low it steps quality down (resolution -> freeze shadows ->
 // drop shadows -> cull lights -> tighter light budget); when there's clear
-// headroom it eases the render resolution back up. Big changes are one-per-
-// window to avoid oscillation.
+// headroom it eases the render resolution back up. Changes are rate-limited and
+// only trigger on *sustained* low FPS, so a one-off hitch (GC, opening a panel,
+// taking a screenshot) never churns the renderer.
 const _PR_FLOOR = LITE ? 0.7 : 0.85;
 let _prNow = renderer.getPixelRatio();
-let _shadowsFrozen = false;
+let _shadowsFrozen = false, _everDowngraded = false;
 let _fpsAccum = 0, _fpsCount = 0, _fpsTimer = 0, _graceUntil = performance.now() + 1600;
-function setPR(v){ _prNow = Math.min(MAX_PR, Math.max(_PR_FLOOR, v)); renderer.setPixelRatio(Math.min(devicePixelRatio, _prNow)); }
+let _badWindows = 0, _goodWindows = 0, _lastQChange = 0;
+function resetPerfSampling(now){ _fpsAccum = 0; _fpsCount = 0; _fpsTimer = now; _badWindows = 0; _goodWindows = 0; }
+function setPR(v){
+  const nv = Math.min(MAX_PR, Math.max(_PR_FLOOR, v));
+  if(Math.abs(nv - _prNow) < 0.02) return false;   // ignore no-op changes
+  _prNow = nv; renderer.setPixelRatio(Math.min(devicePixelRatio, _prNow)); return true;
+}
 function downgrade(){
-  if(_prNow > _PR_FLOOR){ setPR(_prNow - 0.15); return; }
+  _everDowngraded = true;
+  if(_prNow > _PR_FLOOR + 0.001){ setPR(_prNow - 0.15); return; }
   if(renderer.shadowMap.enabled && !_shadowsFrozen){        // freeze shadows (keeps the look, kills the per-frame pass)
     renderer.shadowMap.needsUpdate = true; renderer.shadowMap.autoUpdate = false; _shadowsFrozen = true; return;
   }
@@ -4187,13 +4215,21 @@ function downgrade(){
 }
 function perfWatch(dt, now){
   _fpsAccum += 1/dt; _fpsCount++;
-  if(now - _fpsTimer < 1200) return;
+  if(now - _fpsTimer < 1000) return;
+  const spanned = now - _fpsTimer;
   _fpsTimer = now;
-  if(now < _graceUntil){ _fpsAccum = 0; _fpsCount = 0; return; } // ignore start-up jank
+  // If a window spanned far longer than it should have, a pause/stall happened -
+  // discard it rather than treating it as "slow".
+  if(spanned > 2500 || now < _graceUntil){ _fpsAccum = 0; _fpsCount = 0; return; }
   const avg = _fpsAccum / Math.max(1, _fpsCount);
   _fpsAccum = 0; _fpsCount = 0;
-  if(avg < 24)       downgrade();
-  else if(avg > 55 && _prNow < MAX_PR) setPR(_prNow + 0.1);   // only resolution is auto-restored
+  if(avg < 22){ _badWindows++; _goodWindows = 0; } else { _badWindows = 0; if(avg > 56) _goodWindows++; }
+  // Only change quality at most every 2.5s, and only on sustained readings.
+  if(now - _lastQChange < 2500) return;
+  if(_badWindows >= 2){ downgrade(); _lastQChange = now; _badWindows = 0; }
+  // Auto-restore resolution only, only if we've never had to make a real cut
+  // (prevents endless up/down oscillation on borderline machines).
+  else if(_goodWindows >= 3 && !_everDowngraded && _prNow < MAX_PR){ if(setPR(_prNow + 0.1)) _lastQChange = now; _goodWindows = 0; }
 }
 
 // Wrap applyMode so light intent is re-snapshotted whenever the time-of-day
@@ -4207,8 +4243,15 @@ function perfWatch(dt, now){
 function animate(now){
   requestAnimationFrame(animate);
   now = now || performance.now();
+  // GPU context is gone (driver reset / memory pressure) - wait for it to come
+  // back rather than hammering a dead renderer. Keep the loop alive.
+  if(_glLost){ _lastNow = now; resetPerfSampling(now); return; }
   // Pause the entire loop when the tab/app is backgrounded - big battery saver
-  if(document.hidden){ _lastNow = now; return; }
+  if(document.hidden){ _lastNow = now; resetPerfSampling(now); return; }
+  // While the 3D car inspector is open it runs its own renderer on top; pause the
+  // main scene so we're not driving two GL contexts at once (a real stall risk on
+  // weak GPUs). The overlay fully covers the main view anyway.
+  if(carViewerActive){ _lastNow = now; resetPerfSampling(now); return; }
   // Frame pacing (weakest hardware only) so the GPU isn't driven into throttling
   if(FRAME_MS && now - _lastFrameAt < FRAME_MS){ return; }
   let dt = (now - _lastNow) / 1000;
@@ -4311,6 +4354,11 @@ function _onResize(){
 let _rzT;
 window.addEventListener('resize',()=>{ clearTimeout(_rzT); _rzT=setTimeout(_onResize,120); });
 window.addEventListener('orientationchange',()=>{ clearTimeout(_rzT); _rzT=setTimeout(_onResize,180); });
+// Coming back from a background tab: reset timing so dt doesn't spike and the
+// performance watchdog doesn't misread the resume frame as a slowdown.
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){ const n=performance.now(); _lastNow=n; _lastFrameAt=0; resetPerfSampling(n); _graceUntil=n+800; }
+});
 </script>
 </body>
 </html>
