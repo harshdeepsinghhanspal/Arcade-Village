@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <title>🕹️ Retro Arcade Village</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@1,400;1,500;1,700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;overflow:hidden;font-family:'Courier New',monospace}
+body{background:#000;overflow:hidden;font-family:'Roboto',sans-serif;font-style:italic;-webkit-tap-highlight-color:transparent}
 #c{display:block;width:100vw;height:100vh}
 #hud{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;padding:12px 16px;pointer-events:none}
 .hud-box{background:rgba(0,0,0,0.75);border:1px solid #00fff7;border-radius:4px;padding:6px 14px;color:#00fff7;font-size:11px;letter-spacing:2px;text-shadow:0 0 8px #00fff7;pointer-events:all}
@@ -15,7 +19,7 @@ body{background:#000;overflow:hidden;font-family:'Courier New',monospace}
 #info{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(2,0,18,0.97);border:2px solid #00fff7;border-radius:8px;padding:26px 34px;color:#fff;font-size:13px;line-height:1.9;max-width:330px;width:90%;text-align:center;display:none;z-index:30;pointer-events:all;box-shadow:0 0 50px rgba(0,255,247,0.3)}
 #info h2{font-size:15px;color:#00fff7;letter-spacing:3px;margin-bottom:10px;text-shadow:0 0 14px #00fff7}
 #info .ei{font-size:38px;margin-bottom:8px}
-#close-info{margin-top:14px;padding:7px 22px;background:transparent;border:1px solid #ff0090;color:#ff0090;cursor:pointer;font-family:'Courier New',monospace;font-size:11px;letter-spacing:2px;border-radius:3px}
+#close-info{margin-top:14px;padding:7px 22px;background:transparent;border:1px solid #ff0090;color:#ff0090;cursor:pointer;font-family:'Roboto',sans-serif;font-size:11px;letter-spacing:2px;border-radius:3px}
 #close-info:hover{background:rgba(255,0,144,0.15)}
 #controls{position:fixed;bottom:20px;right:16px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:10}
 #dpad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);gap:4px;margin-top:4px;background:rgba(0,0,0,0.45);border:1px solid rgba(0,255,247,0.28);border-radius:8px;padding:4px}
@@ -27,15 +31,99 @@ body{background:#000;overflow:hidden;font-family:'Courier New',monospace}
 .cb:hover{border-color:#00fff7;background:rgba(0,255,247,0.12);box-shadow:0 0 12px rgba(0,255,247,0.3)}
 #legend{position:fixed;bottom:20px;left:16px;background:rgba(0,0,0,0.72);border:1px solid rgba(0,255,247,0.25);border-radius:4px;padding:8px 12px;color:rgba(255,255,255,0.45);font-size:10px;letter-spacing:1px;line-height:1.9;z-index:10}
 #tutorial-overlay{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(2,0,14,0.82);backdrop-filter:blur(6px)}
-#tutorial-box{background:rgba(2,0,18,0.97);border:2px solid #00fff7;border-radius:10px;max-width:450px;width:90%;max-height:86vh;overflow-y:auto;padding:22px 24px;color:#dfeff2;font-family:'Courier New',monospace;font-size:12.5px;line-height:1.65;box-shadow:0 0 50px rgba(0,255,247,0.3)}
+#tutorial-box{background:rgba(2,0,18,0.97);border:2px solid #00fff7;border-radius:10px;max-width:450px;width:90%;max-height:86vh;overflow-y:auto;padding:22px 24px;color:#dfeff2;font-family:'Roboto',sans-serif;font-size:12.5px;line-height:1.65;box-shadow:0 0 50px rgba(0,255,247,0.3)}
 #tutorial-box h2{color:#00fff7;font-size:15px;letter-spacing:2px;text-align:center;text-shadow:0 0 14px #00fff7;margin:0 0 4px}
 #tutorial-box .tlead{text-align:center;color:#9fb8bd;margin:0 0 8px;font-size:11.5px}
 #tutorial-box .tsub{color:#ff5cc8;font-size:11px;letter-spacing:2px;margin:14px 0 5px;text-shadow:0 0 8px rgba(255,92,200,.5)}
 #tutorial-box .trow{display:flex;gap:10px;margin:3px 0}
 #tutorial-box .trow b{color:#00fff7;min-width:104px;flex:0 0 auto}
 #tutorial-box .k{color:#ffd84a}
-#tut-close{display:block;margin:18px auto 2px;background:transparent;border:1px solid #00fff7;color:#00fff7;font-family:'Courier New',monospace;font-size:12px;letter-spacing:3px;padding:9px 26px;border-radius:5px;cursor:pointer;text-shadow:0 0 8px #00fff7;transition:all .2s}
+#tut-close{display:block;margin:18px auto 2px;background:transparent;border:1px solid #00fff7;color:#00fff7;font-family:'Roboto',sans-serif;font-size:12px;letter-spacing:3px;padding:9px 26px;border-radius:5px;cursor:pointer;text-shadow:0 0 8px #00fff7;transition:all .2s}
 #tut-close:hover{background:rgba(0,255,247,0.14)}
+
+/* ============================================================
+   GLOBAL FONT + TOUCH TUNING
+   All interface text renders in Roboto Italic.
+   ============================================================ */
+body, #hud, .hud-box, #tooltip, #info, #info h2, #close-info,
+#controls, .cb, #legend, #tutorial-box, #tut-close, #cvr-title{
+  font-family:'Roboto', sans-serif;
+  font-style:italic;
+}
+/* Stop the browser hijacking touch gestures over the 3D canvas */
+#c{touch-action:none;}
+/* Kill the blue tap flash and text selection on every control */
+.cb, #close-info, #tut-close, button{
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none; user-select:none;
+  touch-action:manipulation;
+}
+/* Respect notches / rounded corners on modern phones */
+#hud{padding-top:calc(12px + env(safe-area-inset-top));
+     padding-left:calc(16px + env(safe-area-inset-left));
+     padding-right:calc(16px + env(safe-area-inset-right));}
+#controls{right:calc(16px + env(safe-area-inset-right));
+          bottom:calc(20px + env(safe-area-inset-bottom));}
+#legend{left:calc(16px + env(safe-area-inset-left));
+        bottom:calc(20px + env(safe-area-inset-bottom));}
+
+/* ============================================================
+   TOUCH DEVICES - bigger, thumb-friendly hit targets
+   ============================================================ */
+@media (hover:none) and (pointer:coarse){
+  .cb{width:46px;height:46px;font-size:18px;}
+  #dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:5px;}
+  .hud-box{font-size:12px;padding:8px 14px;}
+  #tooltip{font-size:12px;padding:10px 20px;}
+  #close-info,#tut-close{padding:12px 26px;font-size:12px;}
+}
+
+/* ============================================================
+   PORTRAIT PHONES - narrow width
+   ============================================================ */
+@media (orientation:portrait) and (max-width:620px){
+  #hud{padding-left:calc(10px + env(safe-area-inset-left));
+       padding-right:calc(10px + env(safe-area-inset-right));}
+  .hud-box{font-size:11px;letter-spacing:1px;padding:7px 11px;}
+  #info{max-width:none;width:calc(100% - 32px);padding:22px 20px;font-size:13px;}
+  #tutorial-box{width:calc(100% - 28px);max-width:none;font-size:12.5px;padding:20px 18px;}
+  #legend{font-size:9px;padding:7px 10px;max-width:44vw;line-height:1.7;}
+  #controls{gap:7px;}
+}
+
+/* ============================================================
+   LANDSCAPE PHONES - short height is the enemy.
+   Wrap the utility buttons into a compact 2-column cluster so
+   the whole control pad + d-pad fits above the bottom edge.
+   ============================================================ */
+@media (orientation:landscape) and (max-height:520px){
+  #hud{padding:6px 12px;}
+  .hud-box{font-size:10px;padding:5px 10px;letter-spacing:1px;}
+  #controls{
+    flex-direction:row;
+    flex-wrap:wrap-reverse;
+    justify-content:flex-end;
+    align-items:flex-end;
+    max-width:210px;
+    gap:5px;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    right:calc(8px + env(safe-area-inset-right));
+  }
+  .cb{width:40px;height:40px;font-size:16px;}
+  #dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px);gap:4px;margin-top:0;}
+  #legend{font-size:9px;padding:5px 9px;line-height:1.6;max-width:38vw;
+          bottom:calc(8px + env(safe-area-inset-bottom));}
+  #tooltip{bottom:14px;font-size:11px;padding:7px 16px;}
+  #info{max-height:88vh;overflow-y:auto;padding:18px 24px;font-size:12.5px;line-height:1.6;}
+  #tutorial-box{max-height:90vh;padding:16px 20px;font-size:12px;line-height:1.55;}
+  #tutorial-box .tsub{margin:9px 0 4px;}
+}
+
+/* Very short landscape (small phones held sideways) - hide the
+   legend hint entirely; the [?] tutorial still explains everything. */
+@media (orientation:landscape) and (max-height:400px){
+  #legend{display:none;}
+}
 </style>
 </head>
 <body>
@@ -53,7 +141,8 @@ body{background:#000;overflow:hidden;font-family:'Courier New',monospace}
   <button id="close-info">[ CLOSE ]</button>
 </div>
 <div id="controls">
-  <button class="cb" id="btn-help" title="How to use — tutorial">?</button>
+  <button class="cb" id="btn-help" title="How to use - tutorial">?</button>
+  <button class="cb" id="btn-shot" title="Save screenshot">📷</button>
   <button class="cb" id="btn-night" title="Night">🌙</button>
   <button class="cb" id="btn-day" title="Day">☀️</button>
   <button class="cb" id="btn-sunset" title="Evening Sunset">🌇</button>
@@ -80,7 +169,7 @@ body{background:#000;overflow:hidden;font-family:'Courier New',monospace}
     <div class="trow"><b>Drag</b><span>orbit / rotate the view (drag up to look at the sky)</span></div>
     <div class="trow"><b>Scroll / pinch</b><span>zoom in and out</span></div>
     <div class="trow"><b>D-pad ◀▲▼▶</b><span>glide forward, back and strafe left/right</span></div>
-    <div class="trow"><b><span class="k">+</span> / <span class="k">−</span></b><span>zoom buttons</span></div>
+    <div class="trow"><b><span class="k">+</span> / <span class="k">-</span></b><span>zoom buttons</span></div>
     <div class="trow"><b><span class="k">⊡</span></b><span>fit the whole town back in view</span></div>
 
     <div class="tsub">▸ TIME OF DAY</div>
@@ -100,10 +189,10 @@ body{background:#000;overflow:hidden;font-family:'Courier New',monospace}
 
 <!-- Car 3D Viewer Overlay -->
 <div id="car-viewer-overlay" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.88);backdrop-filter:blur(6px);flex-direction:column;align-items:center;justify-content:center;gap:16px;">
-  <div style="color:#00fff7;font-family:'Courier New',monospace;font-size:13px;letter-spacing:3px;text-shadow:0 0 12px #00fff7;text-align:center;" id="cvr-title">🚗 CAR VIEWER</div>
-  <div style="color:rgba(255,255,255,0.45);font-family:'Courier New',monospace;font-size:10px;letter-spacing:2px;text-align:center;">DRAG to rotate &nbsp;•&nbsp; SCROLL to zoom</div>
+  <div style="color:#00fff7;font-family:'Roboto',sans-serif;font-size:13px;letter-spacing:3px;text-shadow:0 0 12px #00fff7;text-align:center;" id="cvr-title">🚗 CAR VIEWER</div>
+  <div style="color:rgba(255,255,255,0.45);font-family:'Roboto',sans-serif;font-size:10px;letter-spacing:2px;text-align:center;">DRAG to rotate &nbsp;•&nbsp; SCROLL to zoom</div>
   <canvas id="car-viewer-canvas" style="border:1px solid rgba(0,255,247,0.35);border-radius:6px;box-shadow:0 0 40px rgba(0,255,247,0.2);display:block;cursor:grab;"></canvas>
-  <button onclick="closeCarViewer()" style="background:transparent;border:1px solid #ff0090;color:#ff0090;font-family:'Courier New',monospace;font-size:12px;letter-spacing:3px;padding:10px 32px;border-radius:4px;cursor:pointer;text-shadow:0 0 8px #ff0090;box-shadow:0 0 16px rgba(255,0,144,0.2);transition:all .2s;" onmouseover="this.style.background='rgba(255,0,144,0.15)'" onmouseout="this.style.background='transparent'">[ ← BACK TO CITY ]</button>
+  <button onclick="closeCarViewer()" style="background:transparent;border:1px solid #ff0090;color:#ff0090;font-family:'Roboto',sans-serif;font-size:12px;letter-spacing:3px;padding:10px 32px;border-radius:4px;cursor:pointer;text-shadow:0 0 8px #ff0090;box-shadow:0 0 16px rgba(255,0,144,0.2);transition:all .2s;" onmouseover="this.style.background='rgba(255,0,144,0.15)'" onmouseout="this.style.background='transparent'">[ ← BACK TO CITY ]</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -111,12 +200,43 @@ body{background:#000;overflow:hidden;font-family:'Courier New',monospace}
 // Detect phones/tablets (incl. iPhone/iPad) so we can cut the heaviest GPU work on mobile
 const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent)
   || (navigator.maxTouchPoints > 1 && window.matchMedia('(pointer:coarse)').matches);
-const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('c'), antialias:!IS_MOBILE, powerPreference:'high-performance'});
+
+// Hardware hints (approximate). A machine with few cores or little RAM is
+// probably a weak laptop / old desktop as well as a cheap phone.
+const _cores = navigator.hardwareConcurrency || 4;
+const _mem   = navigator.deviceMemory || 4;
+const WEAK    = (_cores <= 4 || _mem <= 4);      // any low-power device, phone OR laptop
+const LOW_END = IS_MOBILE && WEAK;               // the weakest phones
+// LITE = "run the cut-down scene": phones and weak laptops both get it.
+const LITE    = IS_MOBILE || WEAK;
+
+// Pixel-ratio ceiling. High-DPI screens murder fill-rate, so cap hardest on the
+// weakest hardware. Low-end phone 1.0, other phones / weak laptops 1.25, else 2.0.
+const MAX_PR = LOW_END ? 1.0 : (LITE ? 1.25 : 2);
+
+// ── Point-light budget + registry ────────────────────────────
+// The scene has ~45 point lights. WebGL evaluates every light for every lit
+// pixel, so that's the single biggest GPU cost. We always register every
+// PointLight (nearly free), so light-culling can be switched on for ANY device
+// - either up front on LITE hardware, or at runtime if the frame rate drops.
+const _allPointLights = [];
+let LIGHT_BUDGET = LOW_END ? 8 : (IS_MOBILE ? 14 : 18); // max simultaneous local lights when culling is active
+(function(){
+  const _OrigPointLight = THREE.PointLight;
+  THREE.PointLight = function(...args){
+    const l = new _OrigPointLight(...args);
+    _allPointLights.push(l);
+    return l;
+  };
+  THREE.PointLight.prototype = _OrigPointLight.prototype;
+})();
+
+const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('c'), antialias:!LITE, powerPreference:LITE?'default':'high-performance'});
 renderer.setSize(innerWidth, innerHeight);
-// High-DPI screens (iPhones are 3x) murder fill-rate — cap hard on mobile
-renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE ? 1.4 : 2));
-// Shadows: full soft shadows on desktop; off on mobile (the shadow pass re-renders the whole scene)
-renderer.shadowMap.enabled = !IS_MOBILE;
+renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PR));
+// Shadows: full soft shadows only on capable hardware. On phones + weak laptops
+// the per-frame shadow pass (a whole extra scene render) is too expensive.
+renderer.shadowMap.enabled = !LITE;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.7;
@@ -142,16 +262,23 @@ const BOX = (w,h,d,mat,cs=true,rs=true) => {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
   m.castShadow=cs; m.receiveShadow=rs; return m;
 };
+// On mobile we quantise the roundness of curved primitives down. The scene is
+// already low-poly, so fewer segments barely reads visually but saves a lot of
+// vertices/triangles across hundreds of meshes.
+const _seg  = (n) => LITE ? Math.max(3, Math.min(n, LOW_END ? 6 : 8)) : n;
+const _wseg = (n) => LITE ? Math.max(4, Math.min(n, LOW_END ? 6 : 8)) : n;
+const _hseg = (n) => LITE ? Math.max(3, Math.min(n, LOW_END ? 4 : 6)) : n;
+const _tseg = (n) => LITE ? Math.max(6, Math.min(n, LOW_END ? 12 : 16)) : n;
 const CYL = (rt,rb,h,seg,mat) => {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg), mat);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,_seg(seg)), mat);
   m.castShadow=true; return m;
 };
-const SPH = (r,ws,hs,mat) => new THREE.Mesh(new THREE.SphereGeometry(r,ws,hs), mat);
+const SPH = (r,ws,hs,mat) => new THREE.Mesh(new THREE.SphereGeometry(r,_wseg(ws),_hseg(hs)), mat);
 const CON = (r,h,seg,mat) => {
-  const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,seg), mat);
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,_seg(seg)), mat);
   m.castShadow=true; return m;
 };
-const TOR = (r,t2,rs,ts,mat) => new THREE.Mesh(new THREE.TorusGeometry(r,t2,rs,ts), mat);
+const TOR = (r,t2,rs,ts,mat) => new THREE.Mesh(new THREE.TorusGeometry(r,t2,_seg(rs),_tseg(ts)), mat);
 function addIA(g,name,emoji,body) { interactables.push({mesh:g,name,emoji,body}); }
 function showInfo(n,e,b) {
   document.getElementById('info-title').textContent=n;
@@ -214,7 +341,7 @@ scene.add(skyFill);
 const neonFillLights = []; // kept for animate loop compatibility
 
 // ── SKY + FOG ─────────────────────────────────────────────────
-// Gradient sky via ShaderMaterial — smooth multi-stop colour blend by altitude
+// Gradient sky via ShaderMaterial - smooth multi-stop colour blend by altitude
 const skyShader = new THREE.ShaderMaterial({
   side: THREE.BackSide,
   uniforms: {
@@ -259,7 +386,7 @@ const skyShader = new THREE.ShaderMaterial({
     }
   `
 });
-const sky = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 24), skyShader);
+const sky = new THREE.Mesh(new THREE.SphereGeometry(180, LITE?20:32, LITE?14:24), skyShader);
 scene.add(sky);
 
 // Helper to set sky gradient stops
@@ -286,7 +413,7 @@ scene.add(ground);
 
 // Grass variation patches - natural real-grass greens
 const patchCols = [0x2e9944, 0x278a3c, 0x34a84e, 0x256e35, 0x31b048];
-for(let i=0; i<40; i++) {
+for(let i=0; i<(LITE?22:40); i++) {
   const px=(Math.random()-0.5)*120, pz=(Math.random()-0.5)*120;
   if(Math.abs(px)<8 || Math.abs(pz)<8) continue;
   const sz = 3+Math.random()*6;
@@ -342,7 +469,7 @@ const connPath = BOX(5.5, 0.12, 6, pathMat, false, true); connPath.position.set(
 [[0,10,5.5,3],[0,-10,5.5,3],[10,0,3,5.5],[-10,0,3,5.5]].forEach(([px,pz,w,d])=>{
   const wp=BOX(w,0.12,d,pathMat,false,true); wp.position.set(px,0.06,-50+pz); scene.add(wp);
 });
-// Benches around observatory plaza (only the side ones — the N/S pair landed on the road)
+// Benches around observatory plaza (only the side ones - the N/S pair landed on the road)
 [Math.PI/2, -Math.PI/2].forEach((a,i)=>{
   const bg = new THREE.Group(); bg.position.set(Math.sin(a)*7.5, 0, -30+Math.cos(a)*7.5); bg.rotation.y=-a;
   const woodB=LP(0x8B4513); const metalB=LP(0x445566);
@@ -356,21 +483,21 @@ const connPath = BOX(5.5, 0.12, 6, pathMat, false, true); connPath.position.set(
   addIA(bg,'PLAZA BENCH','🪑','Observatory viewing bench. Best seat for the annual meteor shower pixel show.');
 });
 
-// Driveway pads — short concrete approach in front of each house, connecting sidewalk to house
+// Driveway pads - short concrete approach in front of each house, connecting sidewalk to house
 [28,14,-14,-28].forEach(z=>{
   const drvL=BOX(3.2,0.08,4.2,roadMat,false,true); drvL.position.set(-8.5,0.02,z); scene.add(drvL);
   const drvR=BOX(3.2,0.08,4.2,roadMat,false,true); drvR.position.set(8.5,0.02,z); scene.add(drvR);
 });
 
-// Sidewalks — flush against road edges
+// Sidewalks - flush against road edges
 // N-S road is 5.5 wide centred at x=0 → edges at x=±2.75, curbs at x=±2.925
 // Sidewalks run from road curb outward. Width=4.0 → outer edge at x=±(2.925+4.0)=±6.925
 const swMat = LP(0x8899aa, 0x334455, 0.08);
 const swTileMat = LP(0x778899, 0x333344, 0.06);
-// Along N-S road: sidewalk flush against road curb — split to leave a gap where the E-W road crosses
+// Along N-S road: sidewalk flush against road curb - split to leave a gap where the E-W road crosses
 [1,-1].forEach(sign=>{
   const sx = sign*(2.925+2.0); // centre of sidewalk (width 4.0)
-  // North segment (z 2.925..40) and South segment (z -58..-2.925) — gap across the E-W roadway
+  // North segment (z 2.925..40) and South segment (z -58..-2.925) - gap across the E-W roadway
   const segs=[[2.925,40],[-58,-2.925]];
   segs.forEach(([z0,z1])=>{
     const len=z1-z0, c=(z0+z1)/2;
@@ -382,7 +509,7 @@ const swTileMat = LP(0x778899, 0x333344, 0.06);
     const tile=BOX(0.05,0.04,2.3,swTileMat,false,false); tile.position.set(sx,0.08,z); scene.add(tile);
   }
 });
-// Along E-W road: sidewalk flush against road curb — split to leave a gap where the N-S road crosses
+// Along E-W road: sidewalk flush against road curb - split to leave a gap where the N-S road crosses
 // E-W road is 5.5 wide centred at z=0 → edges at z=±2.75, curbs at z=±2.925
 [1,-1].forEach(sign=>{
   const sz = sign*(2.925+2.0);
@@ -401,7 +528,7 @@ const swTileMat = LP(0x778899, 0x333344, 0.06);
 // ── ROUNDABOUT + TRAFFIC-SIGNAL ROD at the junction (0,0) ──────
 // The rod has 4 faces: ±Z faces serve the N-S road, ±X faces serve the E-W road.
 // Opposite faces share a colour; perpendicular faces are complementary (one green ⇒ the other red).
-let trafficSignal = null;   // {nsMat, ewMat, blinkMat} — driven by the animate loop
+let trafficSignal = null;   // {nsMat, ewMat, blinkMat} - driven by the animate loop
 let blinkPhase = 0;
 (function makeRoundabout(){
   const g = new THREE.Group(); g.position.set(0,0,0);
@@ -422,7 +549,7 @@ let blinkPhase = 0;
   const rodY0 = 0.95, rodH = 5.4;
   const core = CYL(0.2,0.2,rodH,12, LP(0x141922)); core.position.y=rodY0+rodH/2; g.add(core);
 
-  // Signal materials (NOT pushed to neonMats — colour is driven manually each frame)
+  // Signal materials (NOT pushed to neonMats - colour is driven manually each frame)
   const nsMat = new THREE.MeshStandardMaterial({color:0x00ff44,emissive:0x00ff44,emissiveIntensity:2.6,roughness:0.3,metalness:0.1,flatShading:true});
   const ewMat = new THREE.MeshStandardMaterial({color:0xff0000,emissive:0xff0000,emissiveIntensity:2.6,roughness:0.3,metalness:0.1,flatShading:true});
   const panelY = rodY0+rodH/2, pW=0.58, pT=0.16;
@@ -452,9 +579,9 @@ let blinkPhase = 0;
 
 // ── MOON ──────────────────────────────────────────────────────
 const moonGroup = new THREE.Group();
-const MOON_R = 5.5; // moon radius — slightly smaller
+const MOON_R = 5.5; // moon radius - slightly smaller
 
-// Main moon sphere — glowing, faintly cool moonlight
+// Main moon sphere - glowing, faintly cool moonlight
 const moonMainMat = new THREE.MeshStandardMaterial({
   color:0xf2f1ea, emissive:0xeae6d8, emissiveIntensity:1.18,
   roughness:0.92, metalness:0.0, flatShading:true
@@ -482,11 +609,11 @@ function angDist(t1,p1,t2,p2){
   return Math.asin(Math.min(1,Math.sqrt(dx*dx+dy*dy+dz*dz)/2))*2;
 }
 
-// Rover safe zone — no crater within this angular radius of rover position
+// Rover safe zone - no crater within this angular radius of rover position
 const ROVER_TH = Math.PI*1.15, ROVER_PH = Math.PI*0.38;
 const ROVER_EXCL = 0.55; // exclusion radius in radians
 
-// ── Craters — whitish glowing floor + bright rim ──
+// ── Craters - whitish glowing floor + bright rim ──
 const craterRimMat  = new THREE.MeshStandardMaterial({color:0xe8e8e4, emissive:0xd0d0c8, emissiveIntensity:0.70, roughness:0.85, flatShading:true});
 const craterFloorMat= new THREE.MeshStandardMaterial({color:0xdddbd6, emissive:0xbcbcb4, emissiveIntensity:0.55, roughness:0.95, flatShading:true});
 
@@ -520,7 +647,7 @@ craterDefs.forEach(([th,ph,cr])=>{
 validCraters.forEach(([th, ph, cr]) => {
   const norm = moonSurface(th, ph, 0.0).normalize();
 
-  // Whitish floor disc — slightly recessed
+  // Whitish floor disc - slightly recessed
   const floor = new THREE.Mesh(new THREE.CircleGeometry(cr * 0.90, 12), craterFloorMat);
   floor.position.copy(moonSurface(th, ph, -0.08));
   floor.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), norm);
@@ -533,7 +660,7 @@ validCraters.forEach(([th, ph, cr]) => {
   moonGroup.add(rim);
 });
 
-// ── Hills — low rounded mounds on the surface (no sharp spikes) ──
+// ── Hills - low rounded mounds on the surface (no sharp spikes) ──
 const mountainMat = new THREE.MeshStandardMaterial({color:0xf2f0e8, emissive:0xd6d6c8, emissiveIntensity:0.85, roughness:0.92, flatShading:true});
 const mountainDark = new THREE.MeshStandardMaterial({color:0xe6e2d8, emissive:0xc6c6b8, emissiveIntensity:0.7, roughness:0.96, flatShading:true});
 [
@@ -553,7 +680,7 @@ const mountainDark = new THREE.MeshStandardMaterial({color:0xe6e2d8, emissive:0x
   moonGroup.add(hill);
 });
 
-// ── Dark mare patches — true spherical caps that hug the curved surface ──
+// ── Dark mare patches - true spherical caps that hug the curved surface ──
 const mareMat2 = new THREE.MeshStandardMaterial({color:0xe2e0d8, emissive:0xc4c4b6, emissiveIntensity:0.6, roughness:0.97, flatShading:true});
 [[0.0, 1.05, 2.8], [2.8, 0.95, 2.2], [5.0, 1.3, 1.8]].forEach(([th, ph, r]) => {
   if(angDist(th, ph, ROVER_TH, ROVER_PH) < r/MOON_R + 0.16) return; // keep the rover's patch clear
@@ -565,7 +692,7 @@ const mareMat2 = new THREE.MeshStandardMaterial({color:0xe2e0d8, emissive:0xc4c4
   moonGroup.add(cap);
 });
 
-// Layered glow — warm inner halo fading to a cool outer corona
+// Layered glow - warm inner halo fading to a cool outer corona
 const moonHalo = SPH(6.3, 16, 12, new THREE.MeshBasicMaterial({color:0xfff6d8, transparent:true, opacity:0.16, side:THREE.BackSide}));
 moonGroup.add(moonHalo);
 const moonGlow2 = SPH(7.5, 14, 11, new THREE.MeshBasicMaterial({color:0xffe9b0, transparent:true, opacity:0.08, side:THREE.BackSide}));
@@ -580,7 +707,7 @@ const roverWheelMat = new THREE.MeshStandardMaterial({color:0x3a3830,emissive:0x
 const roverPanelMat = new THREE.MeshStandardMaterial({color:0x1a4daa,emissive:0x2266ff,emissiveIntensity:1.1,roughness:0.15,metalness:0.6,flatShading:true});
 neonMats.push(roverPanelMat);
 
-// Chassis — low flat box
+// Chassis - low flat box
 const rBody = BOX(1.8,0.38,1.0,roverBodyMat); rBody.position.y=0.36; roverGroup.add(rBody);
 // Instrument deck
 const rDeck = BOX(1.3,0.18,0.75,roverBodyMat); rDeck.position.set(0,0.66,0); roverGroup.add(rDeck);
@@ -615,7 +742,7 @@ neonMats.push(rtg.material); rtg.position.set(0.0,0.72,-0.55); roverGroup.add(rt
     // Axle
     const axle = CYL(0.025,0.025,0.32,5,roverBodyMat); axle.rotation.z=Math.PI/2;
     axle.position.set(side*0.7,0.22,wz); roverGroup.add(axle);
-    // Wheel — cylinder on its side
+    // Wheel - cylinder on its side
     const wheel = CYL(0.22,0.22,0.16,10,roverWheelMat); wheel.rotation.z=Math.PI/2;
     wheel.position.set(side*0.87,0.22,wz); roverGroup.add(wheel);
     // Tread ridges around wheel
@@ -628,7 +755,7 @@ neonMats.push(rtg.material); rtg.position.set(0.0,0.72,-0.55); roverGroup.add(rt
   });
 });
 
-// Place rover on moon surface — safe zone clear of all craters
+// Place rover on moon surface - safe zone clear of all craters
 // theta=PI (back-left face), phi=PI*0.38 (upper hemisphere, away from dense crater belt)
 const roverSurfaceAngle = { th: Math.PI*1.15, ph: Math.PI*0.38 };
 const roverSurfPos = moonSurface(roverSurfaceAngle.th, roverSurfaceAngle.ph, 0.0);
@@ -645,7 +772,7 @@ moonGroup.position.set(-20, 62, -130);
 scene.add(moonGroup);
 nightOnlyLights.push(moonGroup);
 
-// Moon lighting — key from sun-side, rim from opposite
+// Moon lighting - key from sun-side, rim from opposite
 const moonPt = new THREE.PointLight(0xfff8e0, 1.4, 500);
 moonPt.position.set(-20,62,-130); scene.add(moonPt);
 nightOnlyLights.push(moonPt);
@@ -720,7 +847,7 @@ scene.add(sunsetSunGroup);
 
 // ── MORNING SUN (just at horizon, warm golden-amber) ────────────
 const morningSunGroup = new THREE.Group();
-// Morning sun: warm amber-gold, not white — like the real low sun through atmosphere
+// Morning sun: warm amber-gold, not white - like the real low sun through atmosphere
 const morningCoreMat = new THREE.MeshStandardMaterial({color:0xffcc00, emissive:0xffaa00, emissiveIntensity:5.5, roughness:0, metalness:0});
 const morningGlowMat = new THREE.MeshStandardMaterial({color:0xffdd55, emissive:0xffcc00, emissiveIntensity:3.0, roughness:0, metalness:0, transparent:true, opacity:0.40});
 morningSunGroup.add(SPH(6.0,32,24,morningCoreMat));
@@ -749,9 +876,9 @@ morningDir.visible = false;
 scene.add(morningDir);
 
 // ── FAINT TWILIGHT STARS (very low opacity for sunset/morning) ──
-// ── EVENING STARS (fewer, still clearly visible — ~200 brightest stars) ──
+// ── EVENING STARS (fewer, still clearly visible - ~200 brightest stars) ──
 const eveningStarPosArr = [];
-for(let i=0; i<200; i++){
+for(let i=0; i<(LITE?110:200); i++){
   const th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), r=152+Math.random()*15;
   eveningStarPosArr.push(r*Math.sin(ph)*Math.cos(th), Math.abs(r*Math.cos(ph))+5, r*Math.sin(ph)*Math.sin(th));
 }
@@ -762,9 +889,9 @@ const eveningStars = new THREE.Points(
 eveningStars.visible = false;
 scene.add(eveningStars);
 
-// ── MORNING STARS (slightly more than evening — dawn sky still dark overhead) ──
+// ── MORNING STARS (slightly more than evening - dawn sky still dark overhead) ──
 const morningStarPosArr = [];
-for(let i=0; i<280; i++){
+for(let i=0; i<(LITE?150:280); i++){
   const th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), r=152+Math.random()*15;
   morningStarPosArr.push(r*Math.sin(ph)*Math.cos(th), Math.abs(r*Math.cos(ph))+5, r*Math.sin(ph)*Math.sin(th));
 }
@@ -775,7 +902,7 @@ const morningStars = new THREE.Points(
 morningStars.visible = false;
 scene.add(morningStars);
 
-// (gradient sky handled by shader — no layered domes needed)
+// (gradient sky handled by shader - no layered domes needed)
 const sunsetHorizonDome = { visible: false };
 const sunsetMidDome     = { visible: false };
 const morningHorizonDome= { visible: false };
@@ -783,7 +910,7 @@ const morningMidDome    = { visible: false };
 
 // ── STARS ─────────────────────────────────────────────────────
 const starPosArr = [];
-for(let i=0; i<800; i++) {
+for(let i=0; i<(LOW_END?300:LITE?450:800); i++) {
   const th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), r=150+Math.random()*20;
   starPosArr.push(r*Math.sin(ph)*Math.cos(th), Math.abs(r*Math.cos(ph))+5, r*Math.sin(ph)*Math.sin(th));
 }
@@ -916,11 +1043,11 @@ function makeSciHouse(x, z, rot, cfg) {
     bodyColor=0x9aaa9a; darkColor=0x6a7a6a; panelColor=0xb0bfb0;
     bodyRough=0.95; bodyMetal=0.0;
   } else if(bodyStyle==='grey'){
-    // Neutral architectural grey — for the violet & grey Signal Tower
+    // Neutral architectural grey - for the violet & grey Signal Tower
     bodyColor=0x9498a0; darkColor=0x595d66; panelColor=0xa9adb5;
     bodyRough=0.85; bodyMetal=0.12;
   } else if(bodyStyle==='white'){
-    // Clean bright white — for the aqua & white Aqua Nexus
+    // Clean bright white - for the aqua & white Aqua Nexus
     bodyColor=0xf2f4f6; darkColor=0xd2d8de; panelColor=0xffffff;
     bodyRough=0.5; bodyMetal=0.1;
   } else if(bodyStyle==='dark'){
@@ -952,7 +1079,7 @@ function makeSciHouse(x, z, rot, cfg) {
   else if(variant==='stepped'){bW=5.8;bH=3.5;bD=5.8;roofStyle='stepped';}
   else if(variant==='compact'){bW=4.6;bH=4.2;bD=4.6;roofStyle='pitched';}
 
-  // A proper dome must sit on a clean top — suppress any pitched/stepped/flat roof underneath it
+  // A proper dome must sit on a clean top - suppress any pitched/stepped/flat roof underneath it
   const isDomeCap = (cfg.roofVariant==='domecap');
   if(isDomeCap){ roofStyle='none'; }
 
@@ -960,7 +1087,7 @@ function makeSciHouse(x, z, rot, cfg) {
   const bodyTop = 0.6 + bH; // top of body
   const roofBase = bodyTop;
 
-  // Foundation — tiered plinth
+  // Foundation - tiered plinth
   const found1 = BOX(fW+0.8,0.4,fD+0.8,dMat()); found1.position.y=0.2; g.add(found1);
   const found2 = BOX(fW+0.2,0.3,fD+0.2,bMat()); found2.position.y=0.55; g.add(found2);
   // Plinth neon edge
@@ -969,13 +1096,13 @@ function makeSciHouse(x, z, rot, cfg) {
   // Main body
   const body = BOX(bW,bH,bD,bMat()); body.position.y=0.6+bH/2; g.add(body);
 
-  // Inset panels on all faces — deeper recess for shadow detail
+  // Inset panels on all faces - deeper recess for shadow detail
   const p1=BOX(bW-1.4,bH-1.8,0.14,pMat()); p1.position.set(0,0.6+bH/2,bD/2+0.01); g.add(p1);
   const p2=BOX(bW-1.4,bH-1.8,0.14,pMat()); p2.position.set(0,0.6+bH/2,-bD/2-0.01); g.add(p2);
   const p3=BOX(0.14,bH-1.8,bD-1.4,pMat()); p3.position.set(bW/2+0.01,0.6+bH/2,0); g.add(p3);
   const p4=BOX(0.14,bH-1.8,bD-1.4,pMat()); p4.position.set(-bW/2-0.01,0.6+bH/2,0); g.add(p4);
 
-  // Horizontal band at mid-height — breaks up the facade
+  // Horizontal band at mid-height - breaks up the facade
   const bandH = 0.6 + bH*0.48;
   const midBand=BOX(bW+0.1,0.22,bD+0.1,dMat()); midBand.position.y=bandH; g.add(midBand);
   const midBandN=BOX(bW+0.15,0.08,bD+0.15,neonMat(neon,2.0)); midBandN.position.y=bandH+0.15; g.add(midBandN);
@@ -990,14 +1117,14 @@ function makeSciHouse(x, z, rot, cfg) {
   ].forEach(([px,py,pz,tw,th,td]) => {
     const t=BOX(tw,th,td,neonM); t.position.set(px,py,pz); g.add(t);
   });
-  // Vertical corner pilasters — raised for depth
+  // Vertical corner pilasters - raised for depth
   [[-hw-0.01,0.6+bH/2,hd+0.01],[hw+0.01,0.6+bH/2,hd+0.01],
    [-hw-0.01,0.6+bH/2,-hd-0.01],[hw+0.01,0.6+bH/2,-hd-0.01]].forEach(([px,py,pz]) => {
     const pilW=BOX(0.28,bH+0.1,0.28,dMat()); pilW.position.set(px,py,pz); g.add(pilW);
     const vs=BOX(0.12,bH+0.1,0.12,neonMat(neon,2.5)); vs.position.set(px,py,pz); g.add(vs);
   });
 
-  // Front balcony — cantilevered slab at mid-height, with railing
+  // Front balcony - cantilevered slab at mid-height, with railing
   const balconyY = bandH + 0.11;
   const balcSlab=BOX(bW-1.0,0.2,1.4,dMat()); balcSlab.position.set(0,balconyY,hd+0.7); g.add(balcSlab);
   const balcNeon=BOX(bW-0.9,0.08,0.08,neonMat(neon,2.8)); balcNeon.position.set(0,balconyY+0.11,hd+1.38); g.add(balcNeon);
@@ -1206,11 +1333,11 @@ function makeSciHouse(x, z, rot, cfg) {
     dRingBase.rotation.x=Math.PI/2; dRingBase.position.y=roofBase+0.18; g.add(dRingBase);
     const dRingTop=TOR(domeR,0.12,8,32,neonMat(neon,2.6));
     dRingTop.rotation.x=Math.PI/2; dRingTop.position.y=domeY; g.add(dRingTop);
-    // Clean smooth hemisphere — exactly half a sphere (phi 0 → PI/2)
+    // Clean smooth hemisphere - exactly half a sphere (phi 0 → PI/2)
     const domeMat2=new THREE.MeshStandardMaterial({color:0xd9c4a6,emissive:0x2a1505,emissiveIntensity:0.15,roughness:0.35,metalness:0.35,flatShading:false,side:THREE.DoubleSide});
     const domeGeo2=new THREE.SphereGeometry(domeR,28,16,0,Math.PI*2,0,Math.PI/2);
     const domeCap=new THREE.Mesh(domeGeo2,domeMat2); domeCap.position.y=domeY; g.add(domeCap);
-    // Observatory shutter slit — glowing neon strip running up the dome
+    // Observatory shutter slit - glowing neon strip running up the dome
     const slitMat=new THREE.MeshStandardMaterial({color:0x001833,emissive:neon,emissiveIntensity:2.6,roughness:0.05,flatShading:true});
     neonMats.push(slitMat);
     const slit=BOX(0.34,domeR+0.05,0.14,slitMat); slit.position.set(0,domeY+domeR*0.5,domeR-0.05); slit.rotation.x=-0.35; g.add(slit);
@@ -1245,7 +1372,7 @@ function makeSciHouse(x, z, rot, cfg) {
       frame.rotation.x=-tilt; frame.position.set(0,roofBase+0.72,pz); g.add(frame);
       const panel=BOX(panelW,0.05,panelD,panelBlueMat);
       panel.rotation.x=-tilt; panel.position.set(0,roofBase+0.76,pz); g.add(panel);
-      // Cell grid lines (glowing) — verticals across the panel face
+      // Cell grid lines (glowing) - verticals across the panel face
       for(let c=-3;c<=3;c++){
         const gl=BOX(0.03,0.04,panelD,new THREE.MeshStandardMaterial({color:0x66aaff,emissive:0x3377ee,emissiveIntensity:0.8,flatShading:true}));
         gl.rotation.x=-tilt; gl.position.set(c*(panelW/7),roofBase+0.79,pz); g.add(gl);
@@ -1275,7 +1402,7 @@ function makeSciHouse(x, z, rot, cfg) {
     const dPole2=CYL(0.05,0.05,0.6,4,dMat2); dPole2.position.set(-bW/4,roofTop-0.3,-bD/4); g.add(dPole2);
   }
 
-  // HVAC boxes (skipped for dome roofs — a dome has no flat deck for them)
+  // HVAC boxes (skipped for dome roofs - a dome has no flat deck for them)
   if(!isDomeCap){
   [[-bW/4,roofTop+0.27,bD/4],[bW/4,roofTop+0.27,-bD/4]].forEach(([bx,by,bz])=>{
     const hv=BOX(0.9,0.55,0.7,dMat()); hv.position.set(bx,by,bz); g.add(hv);
@@ -1285,7 +1412,7 @@ function makeSciHouse(x, z, rot, cfg) {
 
   // Entry step
   const entryStep=BOX(doorW+0.8,0.2,0.9,dMat()); entryStep.position.set(0,0.7,hd+0.45); g.add(entryStep);
-  // Entrance canopy — small overhang above door
+  // Entrance canopy - small overhang above door
   const canopyM2=dMat(); 
   const eCan=BOX(doorW+1.2,0.18,1.0,canopyM2); eCan.position.set(0,3.1,hd+0.5); g.add(eCan);
   const eCanN=BOX(doorW+1.3,0.08,0.08,neonMat(neon,3.5)); eCanN.position.set(0,3.02,hd+0.98); g.add(eCanN);
@@ -1294,7 +1421,7 @@ function makeSciHouse(x, z, rot, cfg) {
     const sup=CYL(0.06,0.06,0.9,4,dMat()); sup.rotation.x=Math.PI/8; sup.position.set(sx,2.65,hd+0.55); g.add(sup);
   });
 
-  // Sign plate on front above door — wider, double layered
+  // Sign plate on front above door - wider, double layered
   const logoM=new THREE.MeshStandardMaterial({color:0x001122,emissive:neon,emissiveIntensity:3.5,roughness:0.1,flatShading:true});
   neonMats.push(logoM);
   const logo=BOX(3.0,0.72,0.22,logoM); logo.position.set(0,0.6+bH+0.55,hd+0.05); g.add(logo);
@@ -1331,7 +1458,7 @@ function makeSciHouse(x, z, rot, cfg) {
 
 // ── HOUSES arranged along roads ─────────────────────────────────
 // N-S road at x=0, width 5.5. Sidewalk outer edge at x=±6.925.
-// Houses at x=±18 — clear of road and sidewalk. z=28,14,-14,-28 — clear of E-W road.
+// Houses at x=±18 - clear of road and sidewalk. z=28,14,-14,-28 - clear of E-W road.
 // Door is at local +z. To face +x (toward road), rot = -PI/2. To face -x, rot = +PI/2.
 
 // WEST ROW (x=-18): rot=-PI/2 → door faces +x (east, toward road)
@@ -1344,7 +1471,7 @@ makeSciHouse(-10, 14, Math.PI/2,{neon:0xff6600,name:'ORBIT BASE',emoji:'🏠',
   variant:'compact',windowStyle:'arched',bodyStyle:'brick',roofVariant:'saturn'});
 
 makeSciHouse(-10,-14, Math.PI/2,{neon:0x8a4dff,name:'SIGNAL TOWER',emoji:'🏘',
-  story:'Compact grey concrete comms tower washed in violet light. Multiple short antenna towers crown the roof — each tuned to a different pixel broadcast frequency.',
+  story:'Compact grey concrete comms tower washed in violet light. Multiple short antenna towers crown the roof - each tuned to a different pixel broadcast frequency.',
   variant:'stepped',windowStyle:'honeycomb',bodyStyle:'grey',roofVariant:'multicomms'});
 
 makeSciHouse(-10,-28, Math.PI/2,{neon:0x44ff00,name:'GRID NODE',emoji:'🏚',
@@ -1365,12 +1492,12 @@ makeSciHouse(10,-14, -Math.PI/2,{neon:0xffcc00,name:'SOLAR DECK',emoji:'🏠',
   variant:'wide',windowStyle:'arched',bodyStyle:'tan',roofVariant:'solar'});
 
 makeSciHouse(10,-28, -Math.PI/2,{neon:0xff2222,name:'HOSPITAL',emoji:'🏥',
-  story:'The village hospital — gleaming white walls with red cross markings. Emergency neon strips guide patients through the night.',
+  story:'The village hospital - gleaming white walls with red cross markings. Emergency neon strips guide patients through the night.',
   variant:'tall',windowStyle:'honeycomb',bodyStyle:'hospital',roofVariant:'radar'});
 
-// ── GARAGES — on the SIDE of each house (z-offset), open bay faces road ──
+// ── GARAGES - on the SIDE of each house (z-offset), open bay faces road ──
 // Houses at x=±18, z=28,14,-14,-28. Garage placed on south side: gz = wz - 5.4.
-// Garage depth 5.2 in x, centered at house x=±18. Open bay at ±(18-2.6)=±15.4 — clear of sidewalk.
+// Garage depth 5.2 in x, centered at house x=±18. Open bay at ±(18-2.6)=±15.4 - clear of sidewalk.
 // Check E-W road clearance (z=0, half-width 2.75+garage half 2.5 = 5.25):
 //   z=28: garage gz=22.6 ✓   z=14: garage gz=8.6 ✓   z=-14: garage gz=-19.4 ✓   z=-28: garage gz=-33.4 ✓
 function makeGarage(wx, wz, side, neon) {
@@ -1405,7 +1532,7 @@ function makeGarage(wx, wz, side, neon) {
   const parS1=BOX(5.8,0.6,0.25,gDkM); parS1.position.set(0.1*roadFacing,3.95,-2.68); g.add(parS1);
   const parS2=BOX(5.8,0.6,0.25,gDkM); parS2.position.set(0.1*roadFacing,3.95, 2.68); g.add(parS2);
 
-  // Roof neon trim — 3 edges
+  // Roof neon trim - 3 edges
   const roofEdge = BOX(0.09, 0.09, 5.5, roofNeonM); roofEdge.position.set(3.0*roadFacing, 3.68, 0); g.add(roofEdge);
   const roofSideF = BOX(5.8, 0.09, 0.09, roofNeonM); roofSideF.position.set(0.1*roadFacing, 3.68, -2.7); g.add(roofSideF);
   const roofSideB = BOX(5.8, 0.09, 0.09, roofNeonM); roofSideB.position.set(0.1*roadFacing, 3.68,  2.7); g.add(roofSideB);
@@ -1462,12 +1589,12 @@ function makeObservatory(x,z) {
   const platRing = new THREE.Mesh(new THREE.TorusGeometry(6.8,0.2,6,28),neonMat(0x00fff7,3.5));
   platRing.rotation.x=Math.PI/2; platRing.position.y=1.22; g.add(platRing);
 
-  // ── Main tower — 12 units tall, slightly tapered, 10-sided ──
+  // ── Main tower - 12 units tall, slightly tapered, 10-sided ──
   const towerMat = new THREE.MeshStandardMaterial({color:0x1e3650,emissive:0x002244,emissiveIntensity:0.12,roughness:0.35,metalness:0.75,flatShading:true});
   const tower = CYL(3.8,4.5,12, 10, towerMat);
   tower.position.y=8; g.add(tower);
 
-  // ── Neon rings — 4 bands rising up the tower ──
+  // ── Neon rings - 4 bands rising up the tower ──
   const ringCols = [0x00fff7,0xff0090,0xb400ff,0x00fff7];
   const ringYs   = [3.5, 6.0, 8.5, 11.0];
   ringCols.forEach((c,r) => {
@@ -1496,7 +1623,7 @@ function makeObservatory(x,z) {
   const collarRing = new THREE.Mesh(new THREE.TorusGeometry(4.5,0.2,6,28),neonMat(0xff0090,4.5));
   collarRing.rotation.x=Math.PI/2; collarRing.position.y=15.5; g.add(collarRing);
 
-  // ── Dome — low poly ──
+  // ── Dome - low poly ──
   const domeMat = new THREE.MeshStandardMaterial({color:0x2a4a6a,emissive:0x001a55,emissiveIntensity:0.35,roughness:0.2,metalness:0.8,flatShading:true,side:THREE.DoubleSide});
   const domeGeo = new THREE.SphereGeometry(4.6,10,7,0,Math.PI*2,0,Math.PI*0.55);
   const dome = new THREE.Mesh(domeGeo,domeMat);
@@ -1544,7 +1671,7 @@ function makeObservatory(x,z) {
 
 // ── OBSERVATORY-SIDE HOUSES (2 houses flanking the road leading to observatory) ──
 // Placed at z=-42: house at z=-28 has garage ending at ~z=-35.9, so z=-42 gives clear separation.
-// Observatory plaza at z=-50, obs-house back face at z=-39.7 — 10 units of clear space before plaza.
+// Observatory plaza at z=-50, obs-house back face at z=-39.7 - 10 units of clear space before plaza.
 makeSciHouse(-10, -42, Math.PI/2,{neon:0x00e5ff,name:'AQUA NEXUS',emoji:'🏠',
   story:'Aqua-tinted white hab pod, its bright shell glowing turquoise at the edges. Residents report hearing the observatory telescope click at midnight.',
   variant:'wide',windowStyle:'arched',bodyStyle:'white',roofVariant:'dish'});
@@ -1600,18 +1727,18 @@ function makeLamp(x,z,col=0xfff5cc,dir=1) {
 // Street lamps along N-S road sidewalks (x=±7) pointing inward
 const lampCols = [0xfff5cc,0xffeeaa,0xfff0bb,0xffe8aa,0xfff5cc,0xffeeaa,0xfff0bb,0xffe8aa];
 [
-  // N-S road lamps — MIDPOINTS ONLY (the z=±7 junction-corner pair removed; they clashed with the E-W lamps)
+  // N-S road lamps - MIDPOINTS ONLY (the z=±7 junction-corner pair removed; they clashed with the E-W lamps)
   [-7, 21,+1],[7, 21,-1],
   [-7,-21,+1],[7,-21,-1],
-  // Observatory-side lamps — midpoints and approach (not at z=-42 house positions)
+  // Observatory-side lamps - midpoints and approach (not at z=-42 house positions)
   [-7,-36,+1],[7,-36,-1],
   [-7,-50,+1],[7,-50,-1],
 ].forEach(([x,z,dir],i) => makeLamp(x,z,lampCols[i%lampCols.length],dir));
 
-// Street lamps along E-W road (z=±7) — arms point toward z=0 (inward)
+// Street lamps along E-W road (z=±7) - arms point toward z=0 (inward)
 // dir here is repurposed: we use a wrapper to place lamps with arm along z-axis
 function makeLampZ(x,z,col,dirZ) {
-  // dirZ: +1 arm points +z (south), -1 arm points -z (north) — toward road centre at z=0
+  // dirZ: +1 arm points +z (south), -1 arm points -z (north) - toward road centre at z=0
   const g = new THREE.Group(); g.position.set(x,0,z);
   // Pole: height=7, top at y=7
   const pole = CYL(0.12,0.15,7,6,LP(0x445544)); pole.position.y=3.5; g.add(pole);
@@ -1676,7 +1803,7 @@ function openCarViewer(buildCarFn, carName, carEmoji) {
   const groundLight = new THREE.HemisphereLight(0x334455, 0x222211, 0.4);
   carViewerScene.add(groundLight);
 
-  // Subtle grid floor — placed at y=-0.02 so it reads as a floor, not cutting through anything
+  // Subtle grid floor - placed at y=-0.02 so it reads as a floor, not cutting through anything
   const gridHelper = new THREE.GridHelper(12, 24, 0x223344, 0x1a2233);
   gridHelper.position.y = -0.02;
   carViewerScene.add(gridHelper);
@@ -1755,7 +1882,7 @@ function addWheels(g, wheelPositions, glowCol, rimSpokes=5, rimCol=0xddeeff, tir
   const rubberMat = LP(0x111111);
   const chromeMat = LPS(rimCol, 0xffffff, 0.08, 0.05, 1.0);
   wheelPositions.forEach(([wx,wy,wz]) => {
-    // CYL default axis is Y; rotation.x=PI/2 makes axis point along Z (side-to-side) — correct for a car whose body runs along X
+    // CYL default axis is Y; rotation.x=PI/2 makes axis point along Z (side-to-side) - correct for a car whose body runs along X
     const tire = CYL(tireR,tireR,tireW,10,rubberMat);
     tire.rotation.x=Math.PI/2; tire.position.set(wx,wy,wz); g.add(tire);
     const rim = CYL(tireR*0.73,tireR*0.73,tireW+0.02,rimSpokes,chromeMat);
@@ -1796,7 +1923,7 @@ function buildSedanCar(g, bodyCol, glowCol) {
   const nose=BOX(0.42,0.34,1.60,bMat); nose.rotation.z=-0.16; nose.position.set(1.78,0.50,0); g.add(nose);
   // Smoothly tapering trunk (fastback-ish)
   const trunk=BOX(1.05,0.13,1.60,bMat); trunk.rotation.z=0.07; trunk.position.set(-1.28,0.64,0); g.add(trunk);
-  // Cabin — lower roofline, set slightly rearward
+  // Cabin - lower roofline, set slightly rearward
   const cabin=BOX(1.55,0.66,1.50,bMat); cabin.position.set(-0.16,0.96,0); g.add(cabin);
   const roof=BOX(1.18,0.12,1.44,bMat); roof.position.set(-0.22,1.28,0); g.add(roof);
   // Raked windscreens (front steeper, rear fastback)
@@ -1811,7 +1938,7 @@ function buildSedanCar(g, bodyCol, glowCol) {
   });
   // Integrated lip spoiler on the tail
   const lip=BOX(0.30,0.05,1.60,bMat); lip.position.set(-1.74,0.72,0); g.add(lip);
-  // Grille — slim, on the nose
+  // Grille - slim, on the nose
   const grille=BOX(0.12,0.22,0.95,darkMat); grille.position.set(1.92,0.44,0); g.add(grille);
   for(let gr=0;gr<3;gr++){const gs=BOX(0.10,0.04,0.93,chromeMat); gs.position.set(1.94,0.36+gr*0.08,0); g.add(gs);}
   // Bumpers (low, smoothed)
@@ -1850,7 +1977,7 @@ function buildSUV(g, bodyCol, glowCol) {
   // ── Raised body for real ground clearance: big tyres (r=0.52) on ground, body lifted ~0.42 ──
   // Sill bottom now ~0.65 above ground → visible clearance under the chassis.
   const sill=BOX(3.9,0.62,1.98,bMat); sill.position.y=0.96; g.add(sill);
-  // Hood — flat blunt
+  // Hood - flat blunt
   const hood=BOX(1.3,0.20,1.96,bMat); hood.position.set(1.05,1.27,0); g.add(hood);
   const frontFace=BOX(0.25,0.72,1.98,bMat); frontFace.position.set(1.67,1.05,0); g.add(frontFace);
   // Cabin
@@ -1907,18 +2034,18 @@ function buildMuscleCar(g, bodyCol, glowCol) {
   // Wheels: y=0.36, r=0.36 → bottom=0.
   // Sill: h=0.56, bottom=0.06 → top=0.62, centre=0.34
   const sill=BOX(4.1,0.56,1.90,bMat); sill.position.y=0.34; g.add(sill);
-  // Long sloping hood — sits on sill top (0.62)
+  // Long sloping hood - sits on sill top (0.62)
   const hood=BOX(1.8,0.12,1.86,bMat); hood.rotation.z=-0.05; hood.position.set(1.10,0.70,0); g.add(hood);
-  // Muscular fenders (raised hump over wheels) — centre at sill top
+  // Muscular fenders (raised hump over wheels) - centre at sill top
   [[1.10,0.68,0.90],[1.10,0.68,-0.90],[-0.90,0.66,0.90],[-0.90,0.66,-0.90]].forEach(([fx,fy,fz])=>{
     const fender=BOX(1.0,0.20,0.60,bMat); fender.position.set(fx,fy,fz); g.add(fender);
   });
   // Cabin: bottom flush with sill top (0.62), h=0.72 → top=1.34, centre=0.98
   const cabin=BOX(1.5,0.72,1.78,bMat); cabin.position.set(-0.05,0.98,0); g.add(cabin);
   const roofFast=BOX(1.6,0.12,1.72,bMat); roofFast.rotation.z=0.06; roofFast.position.set(-0.38,1.36,0); g.add(roofFast);
-  // Short trunk (fastback) — flush with sill top
+  // Short trunk (fastback) - flush with sill top
   const trunk=BOX(0.55,0.20,1.88,bMat); trunk.position.set(-1.55,0.62,0); g.add(trunk);
-  // Spoiler — sits on trunk
+  // Spoiler - sits on trunk
   const spoiler=BOX(0.08,0.34,1.86,bMat); spoiler.position.set(-1.82,0.80,0); g.add(spoiler);
   const spoilerWing=BOX(0.28,0.08,2.0,bMat); spoilerWing.position.set(-1.82,0.98,0); g.add(spoilerWing);
   // Glass aligned with cabin centre y=0.98
@@ -1928,25 +2055,25 @@ function buildMuscleCar(g, bodyCol, glowCol) {
   // Hood scoop sits on hood
   const scoop=BOX(0.50,0.14,0.45,darkMat); scoop.position.set(0.60,0.76,0); g.add(scoop);
   const scoopN=BOX(0.50,0.07,0.44,neonMat(glowCol,1.5)); scoopN.position.set(0.60,0.84,0); g.add(scoopN);
-  // Dual exhaust pipes — at rear below trunk, y=0.30
+  // Dual exhaust pipes - at rear below trunk, y=0.30
   [-0.55,0.55].forEach(oz=>{
     const ex=CYL(0.08,0.10,0.55,6,chromeMat); ex.rotation.z=Math.PI/2; ex.position.set(-2.00,0.30,oz); g.add(ex);
     const exGlow=CYL(0.06,0.06,0.10,6,neonMat(0xff5500,3.0)); exGlow.rotation.z=Math.PI/2; exGlow.position.set(-2.22,0.30,oz); g.add(exGlow);
   });
-  // Headlights — quad style on front face at hood level
+  // Headlights - quad style on front face at hood level
   [0.65,-0.65].forEach(oz=>{
     const hl=new THREE.Mesh(new THREE.CylinderGeometry(0.20,0.20,0.12,8),new THREE.MeshStandardMaterial({color:0xffffee,emissive:0xffeecc,emissiveIntensity:6.0,flatShading:true}));
     hl.rotation.x=Math.PI/2; hl.position.set(1.95,0.62,oz); g.add(hl);
     neonMats.push(hl.material);
   });
-  // Taillights — wide band on rear face
+  // Taillights - wide band on rear face
   const tlMat=new THREE.MeshStandardMaterial({color:0xcc1100,emissive:0xff1100,emissiveIntensity:5.0,flatShading:true});
   neonMats.push(tlMat);
   const tlStrip=BOX(0.12,0.18,1.84,tlMat); tlStrip.position.set(-2.05,0.60,0); g.add(tlStrip);
   // Chrome trim stripe along sides at sill top
   const stripe=BOX(4.0,0.07,0.07,neonMat(glowCol,2.5)); stripe.position.set(-0.10,0.63,0.96); g.add(stripe);
   const stripe2=BOX(4.0,0.07,0.07,neonMat(glowCol,2.5)); stripe2.position.set(-0.10,0.63,-0.96); g.add(stripe2);
-  // Bumpers — low, at bottom of front/rear face
+  // Bumpers - low, at bottom of front/rear face
   const fb=BOX(0.18,0.26,1.90,chromeMat); fb.position.set(2.05,0.18,0); g.add(fb);
   const rb=BOX(0.18,0.26,1.88,chromeMat); rb.position.set(-2.05,0.18,0); g.add(rb);
   // Underglow
@@ -1978,7 +2105,7 @@ function buildPickupTruck(g, bodyCol, glowCol) {
   // Hood
   const hood=BOX(1.3,0.22,1.88,bMat); hood.position.set(1.6,1.05,0); g.add(hood);
   const frontFace=BOX(0.28,0.95,1.88,bMat); frontFace.position.set(2.18,0.85,0); g.add(frontFace);
-  // Glass — raked windshield, raked rear cab window, side windows
+  // Glass - raked windshield, raked rear cab window, side windows
   const wsFront=BOX(0.08,0.82,1.78,glassMat); wsFront.rotation.z=-0.5; wsFront.position.set(1.52,1.62,0); g.add(wsFront);
   const wsRear=BOX(0.08,0.78,1.78,glassMat); wsRear.rotation.z=0.32; wsRear.position.set(-0.18,1.6,0); g.add(wsRear);
   [0.97,-0.97].forEach(oz=>{const sw=BOX(1.5,0.72,0.07,glassMat); sw.position.set(0.7,1.6,oz); g.add(sw);});
@@ -1987,14 +2114,14 @@ function buildPickupTruck(g, bodyCol, glowCol) {
     const step=BOX(3.5,0.1,0.2,chromeMat); step.position.set(sx,0.55,1.1); g.add(step);
     const stepN=BOX(3.5,0.06,0.18,neonMat(glowCol,1.2)); stepN.position.set(sx,0.62,1.1); g.add(stepN);
   });
-  // Headlights — rectangular, proud in front of the grille
+  // Headlights - rectangular, proud in front of the grille
   const hlMat=new THREE.MeshStandardMaterial({color:0xffffee,emissive:0xffeecc,emissiveIntensity:6.0,flatShading:true});
   neonMats.push(hlMat);
   [0.66,-0.66].forEach(oz=>{
     const hl=BOX(0.14,0.26,0.40,hlMat); hl.position.set(2.36,0.96,oz); g.add(hl);
     const drl=BOX(0.10,0.06,0.5,neonMat(0xffffff,3.5)); drl.position.set(2.38,1.11,oz); g.add(drl);
   });
-  // Taillights — on the rear (tailgate) face
+  // Taillights - on the rear (tailgate) face
   const tlMat=new THREE.MeshStandardMaterial({color:0xcc1100,emissive:0xff1100,emissiveIntensity:5.0,flatShading:true});
   neonMats.push(tlMat);
   [0.66,-0.66].forEach(oz=>{const tl=BOX(0.10,0.34,0.36,tlMat); tl.position.set(-1.93,1.28,oz); g.add(tl);});
@@ -2027,7 +2154,7 @@ function buildSportsCar(g, bodyCol, glowCol) {
   // Very low pointed wedge nose for aero
   const nose=BOX(0.7,0.20,1.62,bMat); nose.rotation.z=-0.20; nose.position.set(1.95,0.36,0); g.add(nose);
   const noseTip=BOX(0.35,0.12,1.56,bMat); noseTip.rotation.z=-0.26; noseTip.position.set(2.28,0.27,0); g.add(noseTip);
-  // Teardrop canopy — lower, raked back
+  // Teardrop canopy - lower, raked back
   const cabin=BOX(1.35,0.46,1.56,bMat); cabin.position.set(0.05,0.70,0); g.add(cabin);
   const cabinTop=BOX(1.55,0.08,1.46,bMat); cabinTop.rotation.z=0.03; cabinTop.position.set(-0.18,0.96,0); g.add(cabinTop);
   // Smooth fastback tail tapering down
@@ -2083,12 +2210,12 @@ function buildHatchback(g, bodyCol, glowCol) {
   // Wheels: y=0.31, r=0.31 → bottom=0.
   // Sill: h=0.56, bottom=0.06 → top=0.62, centre=0.34
   const sill=BOX(3.1,0.56,1.65,bMat); sill.position.y=0.34; g.add(sill);
-  // Short hood — sits on sill top (0.62)
+  // Short hood - sits on sill top (0.62)
   const hood=BOX(1.0,0.16,1.60,bMat); hood.rotation.z=-0.06; hood.position.set(0.90,0.70,0); g.add(hood);
   const frontFace=BOX(0.22,0.62,1.62,bMat); frontFace.position.set(1.38,0.31,0); g.add(frontFace);
   // Cabin: bottom=0.62, h=0.90 → top=1.52, centre=1.07
   const cabin=BOX(1.7,0.90,1.56,bMat); cabin.position.set(-0.08,1.07,0); g.add(cabin);
-  // Sloped rear hatch — connects cabin rear to sill
+  // Sloped rear hatch - connects cabin rear to sill
   const hatch=BOX(0.45,0.90,1.58,bMat); hatch.rotation.z=0.18; hatch.position.set(-1.18,1.05,0); g.add(hatch);
   const roofTop=BOX(1.6,0.14,1.52,bMat); roofTop.position.set(-0.12,1.54,0); g.add(roofTop);
   // Glass aligned with cabin centre y=1.07
@@ -2167,7 +2294,7 @@ function buildAmbulance(g) {
   neonMats.push(lbBlue.material); lbBlue.position.set(0.18,2.38,0); g.add(lbBlue);
   lbBlue.userData.blink=true;
 
-  // Headlights — proud of the grille so they read clearly
+  // Headlights - proud of the grille so they read clearly
   const hlMat=new THREE.MeshStandardMaterial({color:0xffffee,emissive:0xffeecc,emissiveIntensity:6.0,flatShading:true});
   neonMats.push(hlMat);
   [0.7,-0.7].forEach(oz=>{
@@ -2177,7 +2304,7 @@ function buildAmbulance(g) {
   // Grille
   const grille=BOX(0.16,0.45,1.84,darkMat); grille.position.set(2.06,1.25,0); g.add(grille);
   for(let gr=0;gr<4;gr++){const gs=BOX(0.14,0.06,1.82,chromeMat); gs.position.set(2.07,1.08+gr*0.1,0); g.add(gs);}
-  // Taillights — on the rear (door) face, above the bumper
+  // Taillights - on the rear (door) face, above the bumper
   const tlMat=new THREE.MeshStandardMaterial({color:0xcc1100,emissive:0xff1100,emissiveIntensity:5.0,flatShading:true});
   neonMats.push(tlMat);
   [0.7,-0.7].forEach(oz=>{const tl=BOX(0.10,0.42,0.34,tlMat); tl.position.set(-2.13,1.45,oz); g.add(tl);});
@@ -2227,7 +2354,7 @@ function makeParkedCar(x,z,rot,bodyCol,glowCol,carType,name,emoji) {
   scene.add(g);
   const carName = name||('RETRO '+carType.toUpperCase());
   const carEmoji = emoji||'🚗';
-  addIA(g, carName, carEmoji, 'Double-click to open 3D inspector — rotate, zoom, and examine every angle of the '+carName+'.');
+  addIA(g, carName, carEmoji, 'Double-click to open 3D inspector - rotate, zoom, and examine every angle of the '+carName+'.');
   registerCar(g, buildFn, carName, carEmoji);
   return g;
 }
@@ -2242,7 +2369,7 @@ function makeAmbulance(x,z,rot) {
   return g;
 }
 
-// Parked cars inside garages — x=±18 (house x), gz = wz-5.4
+// Parked cars inside garages - x=±18 (house x), gz = wz-5.4
 // West row: rot=PI/2 (door faces east). East row: rot=-PI/2 (door faces west).
 makeParkedCar(-10, 28-5.4,  0,          0xff2244, 0xff0090, 'sports','SPORTS RACER','🏎️');
 makeParkedCar(-10, 14-5.4,  0,          0x2255ff, 0x00fff7, 'sedan', 'RETRO SEDAN','🚗');
@@ -2253,7 +2380,7 @@ makeParkedCar( 10, 14-5.4,  Math.PI,    0x22cc44, 0x44ff44, 'suv',   'ECO SUV','
 makeParkedCar( 10,-14-5.4,  Math.PI,    0x44ccff, 0xffcc00, 'sports','SOLAR RACER','🏎️');
 makeAmbulance( 10,-28-5.4,  Math.PI);
 
-// ── SMALL RADAR TRUCK — parked behind the GRID NODE (which sits at x=-10,z=-28, facing east) ──
+// ── SMALL RADAR TRUCK - parked behind the GRID NODE (which sits at x=-10,z=-28, facing east) ──
 // "Behind" = west of the house; placed slightly far out in the open field.
 function makeRadarTruck(x,z,rot){
   const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rot;
@@ -2278,7 +2405,7 @@ function makeRadarTruck(x,z,rot){
   [0.5,-0.5].forEach(oz=>{const hl=BOX(0.12,0.18,0.3,hlMat); hl.position.set(2.34,0.78,oz); g.add(hl);});
   const grille=BOX(0.14,0.34,1.3,darkMat); grille.position.set(2.31,0.66,0); g.add(grille);
   const fbump=BOX(0.18,0.26,1.6,chromeMat); fbump.position.set(2.4,0.45,0); g.add(fbump);
-  // Equipment box / flatbed (rear half) — the radar mount
+  // Equipment box / flatbed (rear half) - the radar mount
   const bed=BOX(1.7,0.66,1.55,bodyMat); bed.position.set(-0.75,0.95,0); g.add(bed);
   const bedTrim=BOX(1.74,0.08,1.6,neonMat(0x44ff88,1.6)); bedTrim.position.set(-0.75,1.3,0); g.add(bedTrim);
   // Taillights + rear bumper
@@ -2292,7 +2419,7 @@ function makeRadarTruck(x,z,rot){
   // Spinning pivot (animation system rotates anything tagged radarArm about Y)
   const radarPivot=new THREE.Group(); radarPivot.position.set(-0.75,2.05,0); radarPivot.userData.radarArm=true; g.add(radarPivot);
   const yoke=BOX(0.1,0.1,0.7,metalM); yoke.position.set(0,0,0); radarPivot.add(yoke);
-  // Parabolic dish bowl — double-sided so the concave face never reads as transparent
+  // Parabolic dish bowl - double-sided so the concave face never reads as transparent
   const dishMat=new THREE.MeshStandardMaterial({color:0x9aa6b2,emissive:0x113322,emissiveIntensity:0.25,roughness:0.25,metalness:0.9,flatShading:true,side:THREE.DoubleSide});
   neonMats.push(dishMat);
   const dishGeo=new THREE.SphereGeometry(0.55,16,10,0,Math.PI*2,0,Math.PI*0.5);
@@ -2306,7 +2433,7 @@ function makeRadarTruck(x,z,rot){
   const feedArm=CYL(0.022,0.022,0.5,5,metalM); feedArm.rotation.x=Math.atan2(nZ,nY);  // align rod with dish axis so it meets dish + feed
   feedArm.position.set(0, 0.2+0.22*nY, 0.0+0.22*nZ); radarPivot.add(feedArm);
   const feed=BOX(0.1,0.1,0.13,metalM); feed.position.set(0, 0.2+0.46*nY, 0.0+0.46*nZ); radarPivot.add(feed);
-  // Wheels — bigger truck tyres; front axle moved forward under the hood
+  // Wheels - bigger truck tyres; front axle moved forward under the hood
   addWheels(g,[[1.45,0.42,0.82],[1.45,0.42,-0.82],[-0.95,0.42,0.82],[-0.95,0.42,-0.82]],0,6,0xccddee,0.42,0.34);
   scene.add(g);
   addIA(g,'RADAR TRUCK','📡','Mobile pixel-radar unit. Its dish sweeps the night sky for incoming high-scores and stray 8-bit asteroids. Parked out back where the signal is clearest.');
@@ -2336,7 +2463,7 @@ function makeTree(x,z,sc=1) {
   scene.add(g);
   addIA(g,'LOW-POLY PINE','🌲','A vibrant low-poly pine. Home to polygon birds and 8-bit squirrels.');
 }
-// Trees: safe outer perimeter only — well clear of all roads (x=±2.75, z=±2.75 half-widths),
+// Trees: safe outer perimeter only - well clear of all roads (x=±2.75, z=±2.75 half-widths),
 // sidewalks (x=±6.925 outer edge), buildings, and access roads.
 // N-S road: x=±2.75 + sidewalks to x=±6.925. Houses at x=±10±5.
 // E-W road: z=±2.75 + sidewalks to z=±6.925.
@@ -2372,7 +2499,7 @@ function makeFlower(x,z,col,type=0) {
   const g = new THREE.Group(); g.position.set(x,0,z);
   const stemMat = LP(0x2ecc40,0x1a8a28,0.1);
   if(type===1) {
-    // Tall round flower — sphere petals
+    // Tall round flower - sphere petals
     const stemH = CYL(0.05,0.06,0.9,4,stemMat); stemH.position.y=0.45; g.add(stemH);
     const pMat = neonMat(col,1.1);
     for(let p=0;p<6;p++){
@@ -2381,7 +2508,7 @@ function makeFlower(x,z,col,type=0) {
     }
     const center=SPH(0.16,5,4,neonMat(0xffee00,2.0)); center.position.y=0.98; g.add(center);
   } else if(type===2) {
-    // Daisy — thin elongated petals
+    // Daisy - thin elongated petals
     const stemH = CYL(0.04,0.05,0.75,4,stemMat); stemH.position.y=0.37; g.add(stemH);
     const pMat = neonMat(col,0.8);
     for(let p=0;p<8;p++){
@@ -2390,7 +2517,7 @@ function makeFlower(x,z,col,type=0) {
     }
     const center=SPH(0.1,4,4,neonMat(0xffcc00,2.5)); center.position.y=0.8; g.add(center);
   } else if(type===3) {
-    // Tulip — cone cup
+    // Tulip - cone cup
     const stemH = CYL(0.05,0.06,0.8,4,stemMat); stemH.position.y=0.4; g.add(stemH);
     const cup=CON(0.25,0.5,5,neonMat(col,1.2)); cup.rotation.x=Math.PI; cup.position.y=1.1; g.add(cup);
     const inner=SPH(0.15,4,4,neonMat(0xffffff,0.5)); inner.position.y=0.95; g.add(inner);
@@ -2450,7 +2577,7 @@ for(let fx=-16; fx<=16; fx+=3.0) {
   for(let c=0;c<3;c++) makeFlower(fx+Math.random()*3-1.5, fz+Math.random()*3-1.5, flowerCols[Math.floor(Math.random()*flowerCols.length)], Math.floor(Math.random()*4));
 });
 
-// ── DOME HOUSE — opposite the restaurant/shop line (south side of E-W road, east sector) ──
+// ── DOME HOUSE - opposite the restaurant/shop line (south side of E-W road, east sector) ──
 // Restaurant/shop line is on the NORTH side at z≈10-22, x=14-50.
 // "Other side of the road" = south side, z≈-10 to -22, x≈19-42 (mirrored).
 // Place dome at x=30, z=-18 (south of E-W road, clear of houses at x=10)
@@ -2468,7 +2595,7 @@ for(let fx=-16; fx<=16; fx+=3.0) {
   const wallMat = new THREE.MeshStandardMaterial({color:0x8899aa,emissive:0x112233,emissiveIntensity:0.15,roughness:0.25,metalness:0.9,flatShading:true});
   const walls = CYL(5.0, 5.0, 3.5, 12, wallMat); walls.position.y=3.15; g.add(walls);
 
-  // Dome cap — hemisphere
+  // Dome cap - hemisphere
   const domeMat = new THREE.MeshStandardMaterial({color:0xaabbcc,emissive:0x112244,emissiveIntensity:0.2,roughness:0.15,metalness:0.95,flatShading:true});
   const domeGeo = new THREE.SphereGeometry(5.1, 12, 8, 0, Math.PI*2, 0, Math.PI*0.52);
   const dome = new THREE.Mesh(domeGeo, domeMat); dome.position.y=4.85; g.add(dome);
@@ -2490,7 +2617,7 @@ for(let fx=-16; fx<=16; fx+=3.0) {
     g.add(rib);
   }
 
-  // Windows — 6 circular porthole windows around the cylindrical wall
+  // Windows - 6 circular porthole windows around the cylindrical wall
   const winMat = new THREE.MeshStandardMaterial({color:0x001833,emissive:neon,emissiveIntensity:2.8,roughness:0.02,metalness:0.2,transparent:true,opacity:0.88,flatShading:true});
   neonMats.push(winMat);
   for(let w=0; w<6; w++) {
@@ -2557,7 +2684,7 @@ for(let fx=-16; fx<=16; fx+=3.0) {
   addIA(g,'CRYSTAL DOME','🏛️','A futuristic dome dwelling. The porthole windows reveal a warm cyan interior. Rumoured to be inhabited by an AI that generates pixel art.');
 })(30, -18);
 
-// ── COMMS TOWER — slim red/white aviation tower beside dome house ─
+// ── COMMS TOWER - slim red/white aviation tower beside dome house ─
 // Tower at x=44, z=-18. Slim trunk (~tree width), total height dome+antenna scale.
 (function makeCommsTower(cx, cz) {
   const g = new THREE.Group(); g.position.set(cx, 0, cz);
@@ -2568,11 +2695,11 @@ for(let fx=-16; fx<=16; fx+=3.0) {
   const fMat = new THREE.MeshStandardMaterial({color:0x333333,emissive:0x110000,emissiveIntensity:0.12,roughness:0.6,metalness:0.6,flatShading:true});
   const footing = BOX(1.2, 0.5, 1.2, fMat, false, true); footing.position.y=0.25; g.add(footing);
 
-  // Main slim shaft — tree-trunk width, height=13 (same as dome+antenna)
+  // Main slim shaft - tree-trunk width, height=13 (same as dome+antenna)
   const shaftMat = new THREE.MeshStandardMaterial({color:0xdddddd,emissive:0x220000,emissiveIntensity:0.1,roughness:0.35,metalness:0.85,flatShading:true});
   const shaft = CYL(0.28, 0.34, 13.0, 6, shaftMat); shaft.position.y=7.0; g.add(shaft);
 
-  // Red/white aviation colour bands — 6 evenly spaced rings
+  // Red/white aviation colour bands - 6 evenly spaced rings
   const bandH = 13.0 / 6;
   for(let i=0; i<6; i++) {
     const col = i%2===0 ? colRed : colWhite;
@@ -2589,7 +2716,7 @@ for(let fx=-16; fx<=16; fx+=3.0) {
   // Platform cap at top of shaft
   const cap = CYL(0.55, 0.35, 0.35, 6, strutMat); cap.position.y=13.67; g.add(cap);
 
-  // Long single antenna from top — extends well above
+  // Long single antenna from top - extends well above
   const antMat = new THREE.MeshStandardMaterial({color:0xcccccc,emissive:0xffffff,emissiveIntensity:0.2,roughness:0.15,metalness:0.95,flatShading:true});
   neonMats.push(antMat);
   const longAnt = CYL(0.06, 0.09, 9.0, 5, antMat); longAnt.position.y=18.35; g.add(longAnt);
@@ -2608,7 +2735,7 @@ for(let fx=-16; fx<=16; fx+=3.0) {
   const tip = SPH(0.1, 4, 3, tipMat);
   tip.position.y=22.8; tip.userData.blink=true; g.add(tip);
 
-  // Tower lights — red/white aviation colours
+  // Tower lights - red/white aviation colours
   const tLightRed   = new THREE.PointLight(0xff2200, 2.5, 30); tLightRed.position.set(0, 14.0, 0); g.add(tLightRed);
   lampObjects.push({light:tLightRed,   base:2.5}); nightOnlyLights.push(tLightRed);
   const tLightWhite = new THREE.PointLight(0xffffff, 1.5, 20); tLightWhite.position.set(0,  7.0, 0); g.add(tLightWhite);
@@ -2621,11 +2748,11 @@ for(let fx=-16; fx<=16; fx+=3.0) {
 
 // ── FIREFLIES ─────────────────────────────────────────────────
 // Fireflies: small glowing orbs that drift around the village at night
-const fireflyCount = IS_MOBILE ? 90 : 220;
+const fireflyCount = LOW_END ? 45 : (LITE ? 80 : 220);
 const fireflyGroup = new THREE.Group();
 const fireflyMeshes = [];
 const fireflyData = [];
-// Firefly material — bright yellow-green glow
+// Firefly material - bright yellow-green glow
 for(let i=0; i<fireflyCount; i++) {
   // Random position in grassy areas (not on roads or buildings)
   let fx, fz;
@@ -2642,11 +2769,13 @@ for(let i=0; i<fireflyCount; i++) {
   neonMats.push(ffMat);
   const ff = SPH(0.08+Math.random()*0.06, 4, 3, ffMat);
   ff.position.set(fx, fy, fz);
-  // Cast-light on only some fireflies — the emissive dot glows regardless, this just keeps the light count sane
+  // Cast-light on only some fireflies - the emissive dot glows regardless, this just keeps the light count sane.
+  // Only on capable hardware (LITE devices keep the glowing dots but drop the moving lights).
   let ffLight = null;
-  if(!IS_MOBILE && i % 4 === 0){
+  if(!LITE && i % 4 === 0){
     ffLight = new THREE.PointLight(0x88ff22, 0.55, 3.2);
     ffLight.position.set(fx, fy, fz);
+    ffLight.userData.noCull = true;   // fireflies move every frame - never distance-cull them
     fireflyGroup.add(ffLight);
   }
   fireflyGroup.add(ff);
@@ -2703,7 +2832,7 @@ makeCloud(20,25,22);   makeCloud(-22,23,24); makeCloud(10,27,18);
 
 // ── FOUNTAIN REMOVED ──
 
-// ── MAILBOXES — near road edge, in front of each house ────────
+// ── MAILBOXES - near road edge, in front of each house ────────
 // Houses at x=±18, z=28,14,-14,-28. Mailboxes at x=±8.5 (just inside sidewalk outer edge ~6.9)
 [[-7.5,28],[7.5,28],[-7.5,14],[7.5,14],[-7.5,-14],[7.5,-14],[-7.5,-28],[7.5,-28]].forEach(([mx,mz]) => {
   const g = new THREE.Group(); g.position.set(mx,0,mz);
@@ -2711,7 +2840,7 @@ makeCloud(20,25,22);   makeCloud(-22,23,24); makeCloud(10,27,18);
   const pole2=CYL(0.055,0.08,1.2,6,LP(0x445566)); pole2.position.y=0.6; g.add(pole2);
   // Post base plate
   const base=CYL(0.15,0.15,0.1,6,LP(0x334455)); base.position.y=0.05; g.add(base);
-  // Box body — slightly angled top face
+  // Box body - slightly angled top face
   const bMat = new THREE.MeshStandardMaterial({color:0x1144cc,emissive:0x1133ff,emissiveIntensity:0.9,flatShading:true});
   neonMats.push(bMat);
   const body=BOX(0.75,0.48,0.42,bMat); body.position.y=1.38; g.add(body);
@@ -2730,12 +2859,12 @@ makeCloud(20,25,22);   makeCloud(-22,23,24); makeCloud(10,27,18);
 
 // (neon signs at N end of road removed)
 
-// ── BENCHES — on sidewalks beside N-S road, facing toward road ────
+// ── BENCHES - on sidewalks beside N-S road, facing toward road ────
 function makeBench(bx, bz, rotY) {
   const g = new THREE.Group(); g.position.set(bx,0.02,bz); g.rotation.y=rotY;
   const wood=LP(0x7a3a10,0,0.05);
   const metal=new THREE.MeshStandardMaterial({color:0x334455,emissive:0x001122,emissiveIntensity:0.1,roughness:0.3,metalness:0.85,flatShading:true});
-  // Cast iron frame — two curved end brackets
+  // Cast iron frame - two curved end brackets
   [-0.95,0.95].forEach(lx=>{
     const frame=BOX(0.12,0.9,0.72,metal); frame.position.set(lx,0.45,0); g.add(frame);
     // Foot pad
@@ -2747,11 +2876,11 @@ function makeBench(bx, bz, rotY) {
   });
   // Centre support leg
   const midLeg=BOX(0.1,0.82,0.18,metal); midLeg.position.set(0,0.41,0); g.add(midLeg);
-  // Slatted seat — 4 planks
+  // Slatted seat - 4 planks
   [-0.28,-0.09,0.1,0.29].forEach(sz=>{
     const slat=BOX(2.1,0.1,0.14,wood); slat.position.set(0,0.88,sz); g.add(slat);
   });
-  // Slatted back — 3 planks
+  // Slatted back - 3 planks
   [-0.04,0.26,0.56].forEach((dy,i)=>{
     const bslat=BOX(2.1,0.12,0.1,wood); bslat.position.set(0,0.9+dy,-0.36+i*0.02); g.add(bslat);
   });
@@ -2763,7 +2892,7 @@ function makeBench(bx, bz, rotY) {
   scene.add(g);
   addIA(g,'PIXEL BENCH','🪑','Villagers sit here debating: Pac-Man or Space Invaders?');
 }
-// (Road-side benches removed — sidewalks beside the N-S road are kept clear)
+// (Road-side benches removed - sidewalks beside the N-S road are kept clear)
 
 // ── RESTAURANT ─── City centre NE corner, facing west toward road ──
 (function makeRestaurant(x, z, rot) {
@@ -2776,7 +2905,7 @@ function makeBench(bx, bz, rotY) {
   const patio = BOX(11.0, 0.12, 5.0, LP(0x666655, 0x222211, 0.06), false, true);
   patio.position.set(0, 0.22, 8.0); g.add(patio);
 
-  // Main building body — wide, warm terracotta (height reduced for a squatter diner look)
+  // Main building body - wide, warm terracotta (height reduced for a squatter diner look)
   const wallMat = new THREE.MeshStandardMaterial({color:0xd4a96a, emissive:0x1a0800, emissiveIntensity:0.08, roughness:0.9, metalness:0.0, flatShading:true});
   const body = BOX(15.0, 5.0, 10.0, wallMat); body.position.y = 2.9; g.add(body);
 
@@ -2801,7 +2930,7 @@ function makeBench(bx, bz, rotY) {
   const signPt = new THREE.PointLight(0xff4400, 3.5, 22); signPt.position.set(0, 7.0, 7.0); g.add(signPt);
   lampObjects.push({light:signPt, base:3.5, bulbMat:signMat}); nightOnlyLights.push(signPt);
 
-  // Wide awning over entrance — red & white stripes
+  // Wide awning over entrance - red & white stripes
   const awningMat = new THREE.MeshStandardMaterial({color:0xdd2222, emissive:0x330000, emissiveIntensity:0.1, roughness:0.8, flatShading:true});
   const awning = BOX(9.0, 0.2, 3.0, awningMat); awning.position.set(0, 4.5, 6.5); g.add(awning);
   for(let s=-4;s<=4;s++){
@@ -2812,7 +2941,7 @@ function makeBench(bx, bz, rotY) {
     const sup=CYL(0.07,0.07,1.8,5,LP(0x888877)); sup.position.set(sx,3.6,8.0); g.add(sup);
   });
 
-  // Large panoramic windows — tall floor-to-ceiling panels
+  // Large panoramic windows - tall floor-to-ceiling panels
   const glassMat = new THREE.MeshStandardMaterial({color:0x002244, emissive:0xffaa44, emissiveIntensity:1.2, roughness:0.0, metalness:0.2, transparent:true, opacity:0.78, flatShading:true});
   neonMats.push(glassMat);
   [-4.5,-1.5,1.5,4.5].forEach(wx=>{
@@ -2844,7 +2973,7 @@ function makeBench(bx, bz, rotY) {
     });
   });
 
-  // Outdoor seating — 5 tables with chairs on patio
+  // Outdoor seating - 5 tables with chairs on patio
   [-4.0,-2.0,0,2.0,4.0].forEach(tx=>{
     const tableTop=BOX(1.1,0.09,1.1,LP(0xcc8833)); tableTop.position.set(tx,1.0,8.0); g.add(tableTop);
     const tableLeg=CYL(0.07,0.07,1.0,4,LP(0x777755)); tableLeg.position.set(tx,0.5,8.0); g.add(tableLeg);
@@ -2877,22 +3006,22 @@ function makeBench(bx, bz, rotY) {
   const bPole=CYL(0.22,0.3,1.0,8,LP(0x777766)); bPole.position.set(burgerCX,burgerBaseY+0.5,0); g.add(bPole);
   const bPlate=CYL(0.9,0.9,0.18,16,LP(0x555544)); bPlate.position.set(burgerCX,burgerBaseY+1.05,0); g.add(bPlate);
   const burgerY=burgerBaseY+2.4;                    // centre height of the burger
-  // Bottom bun — golden, flattened sphere
+  // Bottom bun - golden, flattened sphere
   const bunMat=new THREE.MeshStandardMaterial({color:0xe0a955,emissive:0x2a1400,emissiveIntensity:0.12,roughness:0.7,metalness:0.05,flatShading:true});
   const bottomBun=SPH(1.25,16,12,bunMat); bottomBun.scale.set(1,0.45,1); bottomBun.position.set(burgerCX,burgerY-0.55,0); g.add(bottomBun);
-  // Patty — dark brown disc
+  // Patty - dark brown disc
   const pattyMat=new THREE.MeshStandardMaterial({color:0x4a2a18,emissive:0x140800,emissiveIntensity:0.1,roughness:0.85,flatShading:true});
   const patty=CYL(1.18,1.18,0.32,18,pattyMat); patty.position.set(burgerCX,burgerY-0.2,0); g.add(patty);
-  // Cheese — orange square slice draping over edges
+  // Cheese - orange square slice draping over edges
   const cheeseMat=new THREE.MeshStandardMaterial({color:0xffb733,emissive:0x331a00,emissiveIntensity:0.2,roughness:0.5,flatShading:true});
   const cheese=BOX(2.1,0.12,2.1,cheeseMat); cheese.position.set(burgerCX,burgerY-0.02,0); g.add(cheese);
   [[1.0,0.55],[ -1.0,-0.55]].forEach(([dx,_],i)=>{
     const drip=BOX(0.5,0.4,0.18,cheeseMat); drip.position.set(burgerCX+(i?0.9:-0.9),burgerY-0.18,(i?0.9:-0.9)); g.add(drip);
   });
-  // Lettuce — green wavy ring
+  // Lettuce - green wavy ring
   const lettuceMat=new THREE.MeshStandardMaterial({color:0x5fbf4a,emissive:0x0c2a06,emissiveIntensity:0.15,roughness:0.7,flatShading:true});
   const lettuce=TOR(1.18,0.22,7,20,lettuceMat); lettuce.rotation.x=Math.PI/2; lettuce.position.set(burgerCX,burgerY+0.12,0); g.add(lettuce);
-  // Top bun — domed, golden, with sesame seeds
+  // Top bun - domed, golden, with sesame seeds
   const topBun=SPH(1.25,16,12,bunMat); topBun.scale.set(1,0.72,1); topBun.position.set(burgerCX,burgerY+0.55,0); g.add(topBun);
   const seedMat=new THREE.MeshStandardMaterial({color:0xfff2cc,emissive:0x222015,emissiveIntensity:0.2,roughness:0.6,flatShading:true});
   for(let s=0;s<10;s++){
@@ -2901,7 +3030,7 @@ function makeBench(bx, bz, rotY) {
     seed.position.set(burgerCX+Math.cos(a)*rr, burgerY+0.55+0.55*Math.cos(rr*1.1), Math.sin(a)*rr);
     g.add(seed);
   }
-  // Saturn ring around the burger — tilted glowing torus + a slim outer ring
+  // Saturn ring around the burger - tilted glowing torus + a slim outer ring
   const ringMat1=new THREE.MeshStandardMaterial({color:0xffcc55,emissive:0xff8822,emissiveIntensity:1.4,roughness:0.4,metalness:0.3,flatShading:true,transparent:true,opacity:0.9});
   neonMats.push(ringMat1);
   const satRing=TOR(2.3,0.16,8,40,ringMat1); satRing.rotation.x=Math.PI/2 - 0.5; satRing.rotation.z=0.18; satRing.position.set(burgerCX,burgerY,0); g.add(satRing);
@@ -2926,7 +3055,7 @@ function makeBench(bx, bz, rotY) {
   const teal = 0x18d6c4, orange = 0xff6a00, cream = 0xeae2cf;
   const chromeMat = LPS(0xcfd6dd, 0x223040, 0.06, 0.2, 0.92);
 
-  // Spacious forecourt — extends toward PixelMart at the rear (local -z = world +z)
+  // Spacious forecourt - extends toward PixelMart at the rear (local -z = world +z)
   const forecourt = BOX(16, 0.16, 11.5, concreteMat, false, true); forecourt.position.set(0, 0.07, -1.5); g.add(forecourt);
   // Painted drive lanes
   [-3.2, 0, 3.2].forEach(sx => { const stripe = BOX(0.16, 0.02, 7.5, neonMat(orange, 1.1)); stripe.position.set(sx, 0.16, -1.0); g.add(stripe); });
@@ -3019,7 +3148,7 @@ function makeBench(bx, bz, rotY) {
   // Foundation
   const foundM = LP(0x666655, 0x222211, 0.05);
   const found = BOX(8.5, 0.3, 6.5, foundM, false, true); found.position.y = 0.15; g.add(found);
-  // Main walls — teal-ish storefront
+  // Main walls - teal-ish storefront
   const wallM = new THREE.MeshStandardMaterial({color:0x2a5a6a, emissive:0x001a22, emissiveIntensity:0.1, roughness:0.85, metalness:0.05, flatShading:true});
   const body = BOX(8.0, 4.2, 6.0, wallM); body.position.y = 2.4; g.add(body);
   // Flat roof with parapet
@@ -3027,7 +3156,7 @@ function makeBench(bx, bz, rotY) {
   const roof = BOX(8.4, 0.35, 6.4, roofM); roof.position.y = 4.67; g.add(roof);
   const parapet = BOX(8.6, 0.65, 6.6, LP(0x224455)); parapet.position.y = 5.15; g.add(parapet);
   const parNeon = BOX(8.8, 0.1, 6.8, neonMat(0x00ffcc, 2.5)); parNeon.position.y = 5.52; g.add(parNeon);
-  // Front face (south, local -z) — store entrance
+  // Front face (south, local -z) - store entrance
   // Awning over front
   const awningM = new THREE.MeshStandardMaterial({color:0x007766, emissive:0x001a15, emissiveIntensity:0.1, roughness:0.8, flatShading:true});
   const awning = BOX(7.0, 0.18, 1.8, awningM); awning.position.set(0, 3.3, -3.2); g.add(awning);
@@ -3076,27 +3205,27 @@ function makeBench(bx, bz, rotY) {
   addIA(g, 'PIXEL MART', '🏪', 'A 24/7 convenience store fuelling the neighbourhood with synth-snacks, chiptune coffee, and neon energy drinks. Next to the fuel stop for maximum convenience.');
 })(-42, 16);  // Shifted to the rear, behind the fuel-stop forecourt
 
-// ── Connecting forecourt apron — ties the fuel-stop ground to PixelMart ──
+// ── Connecting forecourt apron - ties the fuel-stop ground to PixelMart ──
 (function(){
   const lotMat = LP(0xb9b4a6, 0x2a2820, 0.05);
   const apron = BOX(16, 0.14, 9.6, lotMat, false, true); apron.position.set(-42, 0.05, 16.0); scene.add(apron);
   [-3.5, 3.5].forEach(sx => { const ln = BOX(0.16, 0.02, 8, neonMat(0xff6a00, 1.0)); ln.position.set(-42 + sx, 0.13, 15.6); scene.add(ln); });
 })();
 
-// ── EAST SIDE SHOPS — between ECHO HUB (x=10,z=14) and Restaurant (x=42,z=16) ──
-// Access road at x=42. Shops sit at z≈5–14, fronts facing south (toward E-W road at z=0).
+// ── EAST SIDE SHOPS - between ECHO HUB (x=10,z=14) and Restaurant (x=42,z=16) ──
+// Access road at x=42. Shops sit at z≈5-14, fronts facing south (toward E-W road at z=0).
 // Shop 1: x=19, z=11  |  Shop 2: x=29, z=11
 
 (function makeShopRow() {
 
-  // ── SHOP 1: NEON BAKERY — warm amber, arched windows, bread & pastry theme ──
+  // ── SHOP 1: NEON BAKERY - warm amber, arched windows, bread & pastry theme ──
   (function(cx, cz) {
     const g = new THREE.Group(); g.position.set(cx, 0, cz);
     const neon = 0xffaa00;
     // Foundation
     const fM = LP(0x665533, 0x221100, 0.05);
     const found = BOX(8.4,0.32,6.4,fM,false,true); found.position.y=0.16; g.add(found);
-    // Main body — warm terracotta brick
+    // Main body - warm terracotta brick
     const wM = new THREE.MeshStandardMaterial({color:0xc47a3a,emissive:0x1a0800,emissiveIntensity:0.08,roughness:0.9,metalness:0.0,flatShading:true});
     const body = BOX(8.0,4.8,6.0,wM); body.position.y=2.7; g.add(body);
     // Side trim panels
@@ -3113,7 +3242,7 @@ function makeBench(bx, bz, rotY) {
       arch.rotation.z=Math.PI/2; arch.position.set(ax,5.6,3.05); g.add(arch);
     }
     // Front face (local -z = south = toward road after no rot)
-    // Awning — striped warm tones
+    // Awning - striped warm tones
     const awM = new THREE.MeshStandardMaterial({color:0xcc6600,emissive:0x110400,emissiveIntensity:0.08,roughness:0.85,flatShading:true});
     const awning = BOX(7.2,0.2,2.0,awM); awning.position.set(0,3.6,-4.05); g.add(awning);
     for(let s=-3;s<=3;s+=1.2){const stripe=BOX(0.5,0.21,2.0,new THREE.MeshStandardMaterial({color:0xffeedd,roughness:0.85,flatShading:true}));stripe.position.set(s,3.62,-4.05);g.add(stripe);}
@@ -3132,7 +3261,7 @@ function makeBench(bx, bz, rotY) {
       wArch.rotation.z=Math.PI/2; wArch.position.set(wx,3.0,-3.05); g.add(wArch);
       const wF=BOX(1.4,1.65,0.08,neonMat(neon,1.8)); wF.position.set(wx,2.2,-2.99); g.add(wF);
     });
-    // Door — arched
+    // Door - arched
     const dM=new THREE.MeshStandardMaterial({color:0x001000,emissive:neon,emissiveIntensity:0.6,roughness:0.05,metalness:0.3,transparent:true,opacity:0.8,flatShading:true});
     neonMats.push(dM);
     const dframe=BOX(1.8,0.12,0.22,neonMat(neon,3.5)); dframe.position.set(0,3.15,-3.05); g.add(dframe);
@@ -3224,7 +3353,7 @@ function makeBench(bx, bz, rotY) {
     addIA(g,'NEON BAKERY','🥐','Fresh pixel pastries baked in a 256-colour oven. The croissants load in 8-bit layers. Wi-Fi password: GLUTENFREE64.');
   })(19, 10);
 
-  // ── SHOP 2: CYBER ARCADE — magenta/cyan, retro game shop ──
+  // ── SHOP 2: CYBER ARCADE - magenta/cyan, retro game shop ──
   (function(cx, cz) {
     const g = new THREE.Group(); g.position.set(cx, 0, cz);
     const neon = 0xff00cc;
@@ -3232,10 +3361,10 @@ function makeBench(bx, bz, rotY) {
     // Foundation
     const fM = LP(0x333344,0x111122,0.08);
     const found = BOX(8.4,0.32,6.4,fM,false,true); found.position.y=0.16; g.add(found);
-    // Body — dark steel panelled
+    // Body - dark steel panelled
     const wM = new THREE.MeshStandardMaterial({color:0x1a1a2e,emissive:0x050510,emissiveIntensity:0.12,roughness:0.35,metalness:0.75,flatShading:true});
     const body = BOX(8.0,4.8,6.0,wM); body.position.y=2.7; g.add(body);
-    // Inset panel grid — sci-fi look
+    // Inset panel grid - sci-fi look
     const pnM=new THREE.MeshStandardMaterial({color:0x252540,emissive:0x080820,emissiveIntensity:0.15,roughness:0.4,metalness:0.7,flatShading:true});
     [[-2.4,2.7,3.01],[0,2.7,3.01],[2.4,2.7,3.01]].forEach(([px,py,pz])=>{
       const pn=BOX(2.0,3.8,0.1,pnM); pn.position.set(px,py,pz); g.add(pn);
@@ -3249,7 +3378,7 @@ function makeBench(bx, bz, rotY) {
     // Dual neon parapet lines
     const parN1=BOX(8.8,0.1,6.8,neonMat(neon,3.0)); parN1.position.y=6.25; g.add(parN1);
     const parN2=BOX(8.6,0.1,6.6,neonMat(neon2,2.5)); parN2.position.y=6.5; g.add(parN2);
-    // Large neon sign — dual color
+    // Large neon sign - dual color
     const sM=new THREE.MeshStandardMaterial({color:0x050010,emissive:neon,emissiveIntensity:3.8,roughness:0.1,flatShading:true});
     neonMats.push(sM);
     const sign=BOX(6.5,1.1,0.22,sM); sign.position.set(0,4.7,-3.05); g.add(sign);
@@ -3257,7 +3386,7 @@ function makeBench(bx, bz, rotY) {
     const subS=BOX(4.5,0.5,0.18,new THREE.MeshStandardMaterial({color:0x001515,emissive:neon2,emissiveIntensity:3.0,roughness:0.1,flatShading:true}));
     neonMats.push(subS.material);
     subS.position.set(0,4.1,-3.04); g.add(subS);
-    // Wide visor window — floor-to-ceiling glass
+    // Wide visor window - floor-to-ceiling glass
     const glM=new THREE.MeshStandardMaterial({color:0x000a1a,emissive:neon,emissiveIntensity:1.2,roughness:0.0,metalness:0.2,transparent:true,opacity:0.78,flatShading:true});
     neonMats.push(glM);
     [-2.5,0,2.5].forEach(wx=>{
@@ -3352,7 +3481,7 @@ function makeBench(bx, bz, rotY) {
 
 })(); // end makeShopRow
 
-// ── WEST SIDE LARGE CONVENIENCE SHOP — between ORBIT BASE (x=-10,z=14) and PIXEL MART (x=-42,z=14) ──
+// ── WEST SIDE LARGE CONVENIENCE SHOP - between ORBIT BASE (x=-10,z=14) and PIXEL MART (x=-42,z=14) ──
 // Sits at x=-24, z=10, front facing south (toward E-W road). Width=16, depth=9.
 (function makeLargeConvenienceShop(cx, cz) {
   const g = new THREE.Group(); g.position.set(cx, 0, cz);
@@ -3363,7 +3492,7 @@ function makeBench(bx, bz, rotY) {
   const found = BOX(16.4,0.35,9.4,fM,false,true); found.position.y=0.17; g.add(found);
   // Step up at entrance
   const step = BOX(5.5,0.22,1.0,LP(0x667766)); step.position.set(0,0.28,-4.75); g.add(step);
-  // Main body — large commercial block, light concrete with green trim
+  // Main body - large commercial block, light concrete with green trim
   const wM = new THREE.MeshStandardMaterial({color:0xd8e8d8,emissive:0x050f05,emissiveIntensity:0.05,roughness:0.92,metalness:0.0,flatShading:true});
   const body = BOX(16.0,6.0,9.0,wM); body.position.y=3.35; g.add(body);
   // Dark lower band (shopfront base)
@@ -3380,7 +3509,7 @@ function makeBench(bx, bz, rotY) {
   // Dual parapet neon lines
   const parN = BOX(16.8,0.12,9.8,neonMat(neon,2.8)); parN.position.y=7.98; g.add(parN);
   const parN2 = BOX(16.6,0.12,9.6,neonMat(neon2,2.2)); parN2.position.y=8.16; g.add(parN2);
-  // LARGE main sign board — spans full width
+  // LARGE main sign board - spans full width
   const sM = new THREE.MeshStandardMaterial({color:0x001500,emissive:neon,emissiveIntensity:3.8,roughness:0.08,flatShading:true});
   neonMats.push(sM);
   const sign = BOX(13.0,1.3,0.25,sM); sign.position.set(0,5.6,-4.52); g.add(sign);
@@ -3394,11 +3523,11 @@ function makeBench(bx, bz, rotY) {
   const canopyM = new THREE.MeshStandardMaterial({color:0x1a3322,emissive:0x001100,emissiveIntensity:0.12,roughness:0.7,metalness:0.15,flatShading:true});
   const canopy = BOX(15.5,0.25,2.5,canopyM); canopy.position.set(0,4.0,-5.6); g.add(canopy);
   const canopyN = BOX(15.6,0.1,0.1,neonMat(neon,2.5)); canopyN.position.set(0,3.87,-6.82); g.add(canopyN);
-  // Canopy supports — 5 columns
+  // Canopy supports - 5 columns
   for(let sx=-6;sx<=6;sx+=3){
     const col=CYL(0.09,0.09,2.2,5,LP(0x445544)); col.position.set(sx,2.88,-6.2); g.add(col);
   }
-  // Large floor-to-ceiling storefront windows — 5 bays
+  // Large floor-to-ceiling storefront windows - 5 bays
   const glM = new THREE.MeshStandardMaterial({color:0x000d05,emissive:0xffee88,emissiveIntensity:1.3,roughness:0.0,metalness:0.2,transparent:true,opacity:0.75,flatShading:true});
   neonMats.push(glM);
   [-5.6,-2.8,0,2.8,5.6].forEach(wx=>{
@@ -3406,7 +3535,7 @@ function makeBench(bx, bz, rotY) {
     const wF = BOX(2.4,3.2,0.08,neonMat(neon,1.6)); wF.position.set(wx,2.35,-4.43); g.add(wF);
     const div = BOX(0.14,3.0,0.18,neonMat(neon2,1.2)); div.position.set(wx+1.12,2.35,-4.5); g.add(div);
   });
-  // Wide double entrance — two sets of sliding doors in the centre 3 bays
+  // Wide double entrance - two sets of sliding doors in the centre 3 bays
   const dFM = neonMat(neon,4.2);
   const dframe = BOX(5.5,4.2,0.24,dFM); dframe.position.set(0,2.3,-4.52); g.add(dframe);
   const dG = new THREE.MeshStandardMaterial({color:0x000d05,emissive:neon,emissiveIntensity:0.9,roughness:0.02,metalness:0.3,transparent:true,opacity:0.7,flatShading:true});
@@ -3459,11 +3588,11 @@ function makeBench(bx, bz, rotY) {
   const intL2=new THREE.PointLight(neon2,1.2,16); intL2.position.set(-5,3.0,2); g.add(intL2);
   lampObjects.push({light:intL2,base:1.2,bulbMat:subSM}); nightOnlyLights.push(intL2);
   scene.add(g);
-  addIA(g,'MEGABYTE MART','🏬','The village\'s biggest shop — stocking 65,535 pixel products across 3 aisles. Self-checkout runs on a Commodore 64. Trolleys have square wheels for that authentic 8-bit rumble.');
+  addIA(g,'MEGABYTE MART','🏬','The village\'s biggest shop - stocking 65,535 pixel products across 3 aisles. Self-checkout runs on a Commodore 64. Trolleys have square wheels for that authentic 8-bit rumble.');
 })(-24, 10);
 
 
-// ── RADAR DISH STATION — south of E-W road, opposite Megabyte Mart (x=-24,z=10) ──
+// ── RADAR DISH STATION - south of E-W road, opposite Megabyte Mart (x=-24,z=10) ──
 (function makeRadarStation(cx, cz) {
   const g = new THREE.Group(); g.position.set(cx, 0, cz);
   const neon  = 0x00ff88;
@@ -3473,7 +3602,7 @@ function makeBench(bx, bz, rotY) {
   const fMat = new THREE.MeshStandardMaterial({color:0x334433,emissive:0x050a05,emissiveIntensity:0.1,roughness:0.6,metalness:0.5,flatShading:true});
   const found = BOX(10.0, 0.5, 8.0, fMat, false, true); found.position.y=0.25; g.add(found);
 
-  // Main station building — LOW bunker, height ~3u (reduced from 5u)
+  // Main station building - LOW bunker, height ~3u (reduced from 5u)
   const wallMat = new THREE.MeshStandardMaterial({color:0x445544,emissive:0x050f05,emissiveIntensity:0.08,roughness:0.85,metalness:0.0,flatShading:true});
   const building = BOX(9.0, 3.0, 7.0, wallMat); building.position.y=1.75; g.add(building);
 
@@ -3491,7 +3620,7 @@ function makeBench(bx, bz, rotY) {
     const pilN = BOX(0.12,3.2,0.12,neonMat(neon,1.8)); pilN.position.set(px,py,pz); g.add(pilN);
   });
 
-  // Front face (north, local +z) — door + windows facing toward road
+  // Front face (north, local +z) - door + windows facing toward road
   const glassMat = new THREE.MeshStandardMaterial({color:0x001a00,emissive:neon,emissiveIntensity:2.0,roughness:0.05,metalness:0.2,transparent:true,opacity:0.8,flatShading:true});
   neonMats.push(glassMat);
   [-2.8, 2.8].forEach(wx=>{
@@ -3515,7 +3644,7 @@ function makeBench(bx, bz, rotY) {
   const ped1 = CYL(1.5,1.8,1.8,8,pedMat); ped1.position.y=4.5; g.add(ped1);
   const ped2 = CYL(0.9,1.5,1.2,8,pedMat); ped2.position.y=5.7; g.add(ped2);
 
-  // Pivot group — azimuth rotation base (at y=6.4)
+  // Pivot group - azimuth rotation base (at y=6.4)
   const pivotGroup = new THREE.Group(); pivotGroup.position.y=6.4; g.add(pivotGroup);
   pivotGroup.userData.radarDishPivot = true;
 
@@ -3524,7 +3653,7 @@ function makeBench(bx, bz, rotY) {
   neonMats.push(bearMat);
   const bearCap = CYL(0.8,1.0,0.6,8,bearMat); bearCap.position.y=0; pivotGroup.add(bearCap);
 
-  // Yoke arms — wider to hold larger dish
+  // Yoke arms - wider to hold larger dish
   const yokeMat = new THREE.MeshStandardMaterial({color:0x667766,emissive:0x001100,emissiveIntensity:0.1,roughness:0.5,metalness:0.75,flatShading:true});
   [-1.4, 1.4].forEach(yx=>{
     const yoke = BOX(0.22,3.2,0.22,yokeMat); yoke.position.set(yx,1.5,0); pivotGroup.add(yoke);
@@ -3533,7 +3662,7 @@ function makeBench(bx, bz, rotY) {
   // Horizontal cross-bar connecting yoke tops
   const crossBar = BOX(2.8,0.2,0.2,yokeMat); crossBar.position.y=3.1; pivotGroup.add(crossBar);
 
-  // Dish sub-group — 45° elevation tilt
+  // Dish sub-group - 45° elevation tilt
   const dishGroup = new THREE.Group(); dishGroup.position.y=3.0;
   dishGroup.rotation.x = -Math.PI/4; // 45° up
   pivotGroup.add(dishGroup);
@@ -3547,28 +3676,28 @@ function makeBench(bx, bz, rotY) {
     side: THREE.DoubleSide
   });
   neonMats.push(dishMat);
-  // Use a full hemisphere (phiLength = PI, half sphere) — more segments for solid fill
+  // Use a full hemisphere (phiLength = PI, half sphere) - more segments for solid fill
   const dishGeo = new THREE.SphereGeometry(DISH_R, 20, 12, 0, Math.PI*2, 0, Math.PI*0.5);
   const dish = new THREE.Mesh(dishGeo, dishMat);
   dish.rotation.x = Math.PI; // flip so open face faces forward
   dishGroup.add(dish);
 
-  // (back-cap disc removed — was the inner circle visible inside the rim)
+  // (back-cap disc removed - was the inner circle visible inside the rim)
 
-  // Dish rim ring — DoubleSide so low-poly facets are opaque from all angles
+  // Dish rim ring - DoubleSide so low-poly facets are opaque from all angles
   const rimRingMat = new THREE.MeshStandardMaterial({color:neon2,emissive:neon2,emissiveIntensity:3.0,roughness:0.3,flatShading:true,side:THREE.DoubleSide});
   neonMats.push(rimRingMat);
   const rimRing = new THREE.Mesh(new THREE.TorusGeometry(DISH_R, 0.2, 8, 40), rimRingMat);
   dishGroup.add(rimRing);
 
-  // Feed arm — longer to reach focus of larger dish
+  // Feed arm - longer to reach focus of larger dish
   const feedMat = new THREE.MeshStandardMaterial({color:0x889988,emissive:neon,emissiveIntensity:0.6,roughness:0.3,metalness:0.88,flatShading:true});
   const feedArm = CYL(0.1,0.1,3.8,5,feedMat); feedArm.position.set(0,-1.9,0); dishGroup.add(feedArm);
   const feedCone = CON(0.32,0.7,6,feedMat); feedCone.rotation.x=Math.PI; feedCone.position.set(0,-3.85,0); dishGroup.add(feedCone);
   const feedBlink = SPH(0.2,4,3,new THREE.MeshStandardMaterial({color:neon2,emissive:neon2,emissiveIntensity:5.0}));
   feedBlink.position.set(0,-4.25,0); feedBlink.userData.blink=true; dishGroup.add(feedBlink);
 
-  // (radial ribs removed — single feed arm only)
+  // (radial ribs removed - single feed arm only)
 
   // Interior station lights
   const intL = new THREE.PointLight(neon,2.5,22); intL.position.set(0,2,0); g.add(intL);
@@ -3611,7 +3740,7 @@ function worldPos(mesh) {
 }
 const raycaster=new THREE.Raycaster();
 const mouse=new THREE.Vector2();
-// Only canvas-targeted pointer events should hit the 3D picker — never clicks on UI buttons/panels
+// Only canvas-targeted pointer events should hit the 3D picker - never clicks on UI buttons/panels
 const canvasEl = renderer.domElement;
 function onCanvas(e){ return e.target === canvasEl; }
 // Build the pickable-mesh list once and cache it (interactables don't change after scene build)
@@ -3628,7 +3757,7 @@ function findIA(obj){
     if(!ia.mesh)continue;
     // Direct mesh traversal match
     if(getMeshes(ia.mesh).includes(obj)){matches.push({ia,depth:0});continue;}
-    // Parent chain match — count depth
+    // Parent chain match - count depth
     let p=obj.parent,d=1; while(p){if(p===ia.mesh){matches.push({ia,depth:d});break;}p=p.parent;d++;}
   }
   if(!matches.length)return null;
@@ -3705,7 +3834,7 @@ window.addEventListener('click',e=>{
             trackingMesh = obj;
             trackingOffset.set(0,0,0);
           });
-          showTip('🔍 TRACKING '+ia.emoji+' '+ia.name+' — DRAG TO ORBIT · CLICK SPACE TO UNLOCK');
+          showTip('🔍 TRACKING '+ia.emoji+' '+ia.name+' - DRAG TO ORBIT · CLICK SPACE TO UNLOCK');
         } else {
           stopTracking();
           const {centre,radius}=getBuildingFitParams(ia.mesh);
@@ -3718,12 +3847,12 @@ window.addEventListener('click',e=>{
       }
     }
   } else {
-    // Clicked empty space — stop tracking
+    // Clicked empty space - stop tracking
     stopTracking();
   }
 });
 window.addEventListener('mousemove',e=>{
-  if(IS_MOBILE) return;             // no hover on touch devices — skip the per-move raycast
+  if(IS_MOBILE) return;             // no hover on touch devices - skip the per-move raycast
   if(!onCanvas(e)){ document.body.style.cursor='default'; return; } // over a button/panel: no scene hover
   if(isDrag)return;
   mouse.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
@@ -3848,6 +3977,28 @@ const tutOverlay=document.getElementById('tutorial-overlay');
 document.getElementById('btn-help').addEventListener('click',()=>{tutOverlay.style.display='flex';});
 document.getElementById('tut-close').addEventListener('click',()=>{tutOverlay.style.display='none';});
 tutOverlay.addEventListener('click',e=>{if(e.target===tutOverlay)tutOverlay.style.display='none';});
+
+// ── SCREENSHOT ────────────────────────────────────────────────
+// Capture whatever is on screen. The drawing buffer isn't preserved (that would
+// cost memory/perf on weak devices), so we render once synchronously right
+// before reading it - the buffer is guaranteed valid within this same tick.
+function saveScreenshot(){
+  try{
+    let rnd=renderer, scn=scene, cam=camera;
+    if(carViewerActive && carViewerRenderer){ rnd=carViewerRenderer; scn=carViewerScene; cam=carViewerCamera; }
+    rnd.render(scn, cam);
+    const url = rnd.domElement.toDataURL('image/png');
+    const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+    const a = document.createElement('a');
+    a.href = url; a.download = 'arcade-village-'+stamp+'.png';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showTip('📷 SCREENSHOT SAVED');
+  }catch(err){
+    showTip('SCREENSHOT UNAVAILABLE');
+  }
+}
+document.getElementById('btn-shot').addEventListener('click', saveScreenshot);
+
 setTimeout(()=>{neonMats.forEach(m=>{if(m._nb===undefined)m._nb=m.emissiveIntensity;});},100);
 
 // ── CAMERA ────────────────────────────────────────────────────
@@ -3881,7 +4032,7 @@ window.addEventListener('mousemove',e=>{
   const dx=e.clientX-lmx, dy=e.clientY-lmy;
   if(Math.abs(dx)+Math.abs(dy)>3) isDrag=true;
   if(isDrag){
-    // While tracking a moving object, dragging orbits around it — keep tracking active
+    // While tracking a moving object, dragging orbits around it - keep tracking active
     // (tracking is stopped by clicking elsewhere or pressing Fit)
     camTheta-=dx*0.007;
     camPhi=Math.max(-0.8,Math.min(1.55,camPhi+dy*0.005));
@@ -3945,7 +4096,7 @@ document.getElementById('btn-fit').addEventListener('click',()=>{
 let ltd=0;
 window.addEventListener('touchstart',e=>{if(!onCanvas(e))return;if(e.touches.length===2)ltd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);else{lmx=e.touches[0].clientX;lmy=e.touches[0].clientY;}},{passive:true});
 window.addEventListener('touchmove',e=>{
-  if(!onCanvas(e))return;          // touch started on a button/panel — let it behave normally
+  if(!onCanvas(e))return;          // touch started on a button/panel - let it behave normally
   e.preventDefault();
   if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);camRadius=Math.max(8,Math.min(120,camRadius-(d-ltd)*0.05));ltd=d;updateCam();}
   else{const dx=e.touches[0].clientX-lmx,dy=e.touches[0].clientY-lmy;camTheta-=dx*0.007;camPhi=Math.max(-0.8,Math.min(1.55,camPhi+dy*0.005));lmx=e.touches[0].clientX;lmy=e.touches[0].clientY;updateCam();}
@@ -3960,19 +4111,123 @@ scene.traverse(c=>{
   if(c.userData.blink && c!==observatory)_sceneBlinks.push(c);
 });
 
+// ── RUNTIME PERFORMANCE HELPERS ───────────────────────────────
+// Soft FPS cap: only clamp on the weakest hardware; everything else runs
+// uncapped and relies on the adaptive watchdog below.
+const FRAME_MS = LOW_END ? (1000/30) : 0;
+let _lastNow = performance.now();
+let _lastFrameAt = 0;
+
+// Distance-based point-light culling. Local point lights are effectively static,
+// so cache their world positions once, then light only the nearest LIGHT_BUDGET
+// each frame. Biggest single win on weak GPUs (WebGL cost scales with lights).
+let _lightCacheBuilt = false;
+let _cullActive = LITE;   // on from the start for phones/weak laptops; the watchdog can enable it elsewhere
+const _cullable = [];
+function buildLightCache(){
+  scene.updateMatrixWorld(true);
+  const tmp = new THREE.Vector3();
+  _allPointLights.forEach(l=>{
+    if(l.distance >= 100) return;        // wide key lights (moon etc.) - never cull
+    if(l.userData && l.userData.noCull) return; // moving lights (fireflies)
+    l.getWorldPosition(tmp);
+    _cullable.push({ light:l, pos:tmp.clone(), intent:l.visible });
+  });
+  _lightCacheBuilt = true;
+}
+// Snapshot which lights are logically on for the current time-of-day. Called
+// right after applyMode(), the only thing that toggles these.
+function captureLightIntent(){
+  if(!_lightCacheBuilt) return;
+  _cullable.forEach(c=>{ c.intent = c.light.visible; });
+}
+let _cullTick = 0;
+function cullLights(){
+  if(!_lightCacheBuilt) buildLightCache();
+  if(_cullable.length <= LIGHT_BUDGET) return;
+  if((_cullTick++ % 5) !== 0) return;    // nearest-set changes slowly while orbiting
+  const cx=camera.position.x, cy=camera.position.y, cz=camera.position.z;
+  const on = [];
+  for(const c of _cullable){
+    if(c.intent === false){ c.light.visible = false; continue; }
+    const dx=c.pos.x-cx, dy=c.pos.y-cy, dz=c.pos.z-cz;
+    c._d = dx*dx+dy*dy+dz*dz;
+    on.push(c);
+  }
+  on.sort((a,b)=>a._d-b._d);
+  for(let i=0;i<on.length;i++){ on[i].light.visible = (i < LIGHT_BUDGET); }
+}
+function enableCulling(){
+  if(_cullActive) return;
+  _cullActive = true;
+  if(!_lightCacheBuilt) buildLightCache();
+  captureLightIntent();
+  _cullTick = 0;
+}
+
+// Adaptive quality watchdog. Runs on EVERY device (sampling is nearly free) so
+// that even a weak laptop the heuristics missed still ends up playable. When the
+// frame rate stays low it steps quality down (resolution -> freeze shadows ->
+// drop shadows -> cull lights -> tighter light budget); when there's clear
+// headroom it eases the render resolution back up. Big changes are one-per-
+// window to avoid oscillation.
+const _PR_FLOOR = LITE ? 0.7 : 0.85;
+let _prNow = renderer.getPixelRatio();
+let _shadowsFrozen = false;
+let _fpsAccum = 0, _fpsCount = 0, _fpsTimer = 0, _graceUntil = performance.now() + 1600;
+function setPR(v){ _prNow = Math.min(MAX_PR, Math.max(_PR_FLOOR, v)); renderer.setPixelRatio(Math.min(devicePixelRatio, _prNow)); }
+function downgrade(){
+  if(_prNow > _PR_FLOOR){ setPR(_prNow - 0.15); return; }
+  if(renderer.shadowMap.enabled && !_shadowsFrozen){        // freeze shadows (keeps the look, kills the per-frame pass)
+    renderer.shadowMap.needsUpdate = true; renderer.shadowMap.autoUpdate = false; _shadowsFrozen = true; return;
+  }
+  if(renderer.shadowMap.enabled){ renderer.shadowMap.enabled = false; return; } // drop shadows entirely
+  if(!_cullActive){ enableCulling(); return; }              // start light-culling
+  if(LIGHT_BUDGET > 6){ LIGHT_BUDGET -= 2; _cullTick = 0; } // tighten the budget
+}
+function perfWatch(dt, now){
+  _fpsAccum += 1/dt; _fpsCount++;
+  if(now - _fpsTimer < 1200) return;
+  _fpsTimer = now;
+  if(now < _graceUntil){ _fpsAccum = 0; _fpsCount = 0; return; } // ignore start-up jank
+  const avg = _fpsAccum / Math.max(1, _fpsCount);
+  _fpsAccum = 0; _fpsCount = 0;
+  if(avg < 24)       downgrade();
+  else if(avg > 55 && _prNow < MAX_PR) setPR(_prNow + 0.1);   // only resolution is auto-restored
+}
+
+// Wrap applyMode so light intent is re-snapshotted whenever the time-of-day
+// changes (only matters once culling is active).
+{
+  const _applyMode_base = applyMode;
+  applyMode = function(){ _applyMode_base(); captureLightIntent(); if(_cullActive && _lightCacheBuilt) cullLights(); };
+}
+
 // ── ANIMATE ───────────────────────────────────────────────────
-function animate(){
-  requestAnimationFrame(animate); t+=0.016;
+function animate(now){
+  requestAnimationFrame(animate);
+  now = now || performance.now();
+  // Pause the entire loop when the tab/app is backgrounded - big battery saver
+  if(document.hidden){ _lastNow = now; return; }
+  // Frame pacing (weakest hardware only) so the GPU isn't driven into throttling
+  if(FRAME_MS && now - _lastFrameAt < FRAME_MS){ return; }
+  let dt = (now - _lastNow) / 1000;
+  if(!(dt > 0)) dt = 0.016;
+  dt = Math.min(dt, 0.05);              // clamp long gaps (refocus) so nothing jumps
+  _lastNow = now; _lastFrameAt = now;
+  t += dt;                              // time advances in real seconds, so motion speed is fps-independent
+  perfWatch(dt, now);
+  if(_cullActive) cullLights();
   clouds.forEach(c=>{c.position.x=c.userData.bx+Math.sin(t*c.userData.spd)*30;c.position.y=24+Math.sin(t*0.22+c.userData.bz)*1.5;});
   flowers.forEach((f,i)=>{f.rotation.z=Math.sin(t*1.3+i*0.8)*0.08;f.rotation.x=Math.cos(t*1.0+i*0.6)*0.05;});
   moonGroup.position.y=62+Math.sin(t*0.08)*2.5;
   moonGroup.rotation.y=t*0.012;
-  // Satellite slow orbit arc — shifted higher and further ahead
+  // Satellite slow orbit arc - shifted higher and further ahead
   satGroup.position.x=Math.sin(t*0.018)*65;
   satGroup.position.y=82+Math.cos(t*0.007)*6;
   satGroup.position.z=-65+Math.cos(t*0.018)*25;
   satGroup.rotation.y=t*0.018+Math.PI*0.5;
-  // Camera tracking — update AFTER objects have moved this frame
+  // Camera tracking - update AFTER objects have moved this frame
   if(trackingMesh){
     const wp = worldPos(trackingMesh);
     camTarget.copy(wp).add(trackingOffset);
@@ -4047,7 +4302,15 @@ function animate(){
 neonFillLights.forEach(l=>{l._bi=l.intensity;});
 applyMode();   // apply the initial timeMode ('night') so night-only elements (fireflies) switch on
 animate();
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+function _onResize(){
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, _prNow));
+  renderer.setSize(innerWidth,innerHeight);
+}
+let _rzT;
+window.addEventListener('resize',()=>{ clearTimeout(_rzT); _rzT=setTimeout(_onResize,120); });
+window.addEventListener('orientationchange',()=>{ clearTimeout(_rzT); _rzT=setTimeout(_onResize,180); });
 </script>
 </body>
 </html>
